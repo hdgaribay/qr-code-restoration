@@ -4,23 +4,27 @@ import cv2
 import numpy as np
 
 
-input_dir = Path("images") / "glared"
-output_dir = Path("images") / "glare_restored"
+# input_dir = Path("images") / "glared"
+# output_dir = Path("images") / "glare_restored"
+input_dir = Path("images") / "boofcv_cropped" / "glare"
+output_dir = Path("images") / "glare_results" / "boofcv_glare_restored"
 
 # --- Tunables ---
-WHITE_TOL = 0   # white only if every channel >= 255 - WHITE_TOL.
-                # Raise to 1-3 if antialiasing or rounding makes modules look fat.
+BLOCK_SIZE = 31   # odd number; neighborhood size. Should be bigger than a few modules.
+C = 8             # a pixel is dark if it is this far below its local average
 
 
 def restore(img):
-    # A white module stays exactly (255, 255, 255) under glare, while a dark
-    # module is lifted but has at least one channel below 255.
-    # So "any channel below 255" means dark.
-    min_channel = img.min(axis=2)
-    return np.where(min_channel >= 255 - WHITE_TOL, 255, 0).astype(np.uint8)
+    gray = img.min(axis=2)  # keep your min-channel idea
+    return cv2.adaptiveThreshold(
+        gray, 255,
+        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY,
+        BLOCK_SIZE, C,
+    )
 
-
-image_paths = sorted(input_dir.glob("qr_*/*/v*/qr_*_glared_*_v*_s*.png"))
+# image_paths = sorted(input_dir.glob("qr_*/*/v*/qr_*_glared_*_v*_s*.png"))
+image_paths = sorted(input_dir.glob("*_qr*.png"))
 
 if not image_paths:
     raise FileNotFoundError(f"No glared images found in {input_dir.resolve()}")
