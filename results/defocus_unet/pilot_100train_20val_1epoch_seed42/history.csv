@@ -1,0 +1,2 @@
+epoch,train_loss,validation_loss,train_pairs,validation_pairs,train_batches,validation_batches,train_seconds,validation_seconds
+1,0.1307583774167758,0.07900358292345817,1300,260,325,65,228.0472516673617,18.819488334003836

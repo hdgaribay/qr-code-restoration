@@ -1,0 +1,7373 @@
+{
+  "summary": {
+    "validation_identities": 20,
+    "validation_pairs": 260,
+    "test_set_used": false,
+    "training_identities": [
+      "defocus_000001",
+      "defocus_000003",
+      "defocus_000004",
+      "defocus_000006",
+      "defocus_000008",
+      "defocus_000009",
+      "defocus_000010",
+      "defocus_000011",
+      "defocus_000012",
+      "defocus_000013",
+      "defocus_000016",
+      "defocus_000017",
+      "defocus_000018",
+      "defocus_000019",
+      "defocus_000020",
+      "defocus_000021",
+      "defocus_000022",
+      "defocus_000023",
+      "defocus_000025",
+      "defocus_000026",
+      "defocus_000027",
+      "defocus_000028",
+      "defocus_000029",
+      "defocus_000030",
+      "defocus_000032",
+      "defocus_000033",
+      "defocus_000034",
+      "defocus_000035",
+      "defocus_000036",
+      "defocus_000037",
+      "defocus_000038",
+      "defocus_000039",
+      "defocus_000041",
+      "defocus_000042",
+      "defocus_000043",
+      "defocus_000045",
+      "defocus_000046",
+      "defocus_000047",
+      "defocus_000048",
+      "defocus_000049",
+      "defocus_000050",
+      "defocus_000051",
+      "defocus_000053",
+      "defocus_000054",
+      "defocus_000056",
+      "defocus_000057",
+      "defocus_000058",
+      "defocus_000059",
+      "defocus_000060",
+      "defocus_000061",
+      "defocus_000063",
+      "defocus_000064",
+      "defocus_000067",
+      "defocus_000068",
+      "defocus_000069",
+      "defocus_000070",
+      "defocus_000071",
+      "defocus_000072",
+      "defocus_000073",
+      "defocus_000074",
+      "defocus_000075",
+      "defocus_000076",
+      "defocus_000077",
+      "defocus_000078",
+      "defocus_000079",
+      "defocus_000080",
+      "defocus_000081",
+      "defocus_000082",
+      "defocus_000083",
+      "defocus_000084",
+      "defocus_000085",
+      "defocus_000086",
+      "defocus_000087",
+      "defocus_000088",
+      "defocus_000090",
+      "defocus_000091",
+      "defocus_000092",
+      "defocus_000093",
+      "defocus_000095",
+      "defocus_000096",
+      "defocus_000098",
+      "defocus_000099",
+      "defocus_000100",
+      "defocus_000101",
+      "defocus_000102",
+      "defocus_000105",
+      "defocus_000106",
+      "defocus_000107",
+      "defocus_000108",
+      "defocus_000109",
+      "defocus_000110",
+      "defocus_000112",
+      "defocus_000113",
+      "defocus_000114",
+      "defocus_000116",
+      "defocus_000122",
+      "defocus_000123",
+      "defocus_000124",
+      "defocus_000126",
+      "defocus_000127"
+    ],
+    "validation_identity_ids": [
+      "defocus_000002",
+      "defocus_000005",
+      "defocus_000007",
+      "defocus_000015",
+      "defocus_000031",
+      "defocus_000040",
+      "defocus_000044",
+      "defocus_000065",
+      "defocus_000103",
+      "defocus_000104",
+      "defocus_000111",
+      "defocus_000117",
+      "defocus_000118",
+      "defocus_000119",
+      "defocus_000120",
+      "defocus_000121",
+      "defocus_000125",
+      "defocus_000132",
+      "defocus_000139",
+      "defocus_000142"
+    ],
+    "matched_settings": {
+      "batch_size": 4,
+      "learning_rate": 0.001,
+      "base_channels": 16,
+      "image_size": 320,
+      "seed": 42,
+      "num_workers": 0,
+      "resolved_device": "cpu",
+      "torch_version": "2.15.0",
+      "model_config": {
+        "base_channels": 16
+      },
+      "train_identity_count": 100,
+      "validation_identity_count": 20,
+      "train_pair_count": 1300,
+      "validation_pair_count": 260,
+      "manifest_sha256": {
+        "data/synthetic/defocus/splits/train.csv": "4f33f9370439a46903dea6d571f047a77ea9b21670173154f8c771a54ee64eba",
+        "data/synthetic/defocus/pairs/train.csv": "4b6ddabab6fa02ab98a668d4d035ed5f57a7cb7ceb0a2c5888ad0aae5e5da67c",
+        "data/synthetic/defocus/splits/validation.csv": "853dc7ddcc5c4903c2e609cf3644a4c702032e4e93410a3548f941bb13d3d621",
+        "data/synthetic/defocus/pairs/validation.csv": "6b83ee1c5fc6d665f2ad28762cc4bd20b5fe74463bf49197bd702760fa95a5e3"
+      },
+      "input_convention": "grayscale: black=0, white=1",
+      "target_convention": "black=1, white=0",
+      "loss": "binary cross entropy with logits, excluding artificial padding"
+    },
+    "fresh_seeded_runs": true,
+    "ten_epoch_run_reproduces_original_first_epoch_loss": true,
+    "one_epoch_decoding_reproduced_exactly": true,
+    "checkpoint_sha256": {
+      "one_epoch": "c78e5315c0dab39829ffa1442aac045d9d45267e3147fa2ab1e5af15b0453a26",
+      "ten_epoch_last": "22f140a2f1f109bdeb76fe856ffb6ff71fbacf49c7df34f6832fb046f1c5c7a1",
+      "ten_epoch_best": "c314822aa46e98a2fa4c55889e5cf8fa5fec712ec7969095a73be1f9c20681ad"
+    },
+    "checkpoint_selection": "Minimum validation masked BCE; final epoch also reported",
+    "decoding_protocol": "OpenCV QRCodeDetector; exact payload match; original 290x290 crop; model black probability >0.5 becomes black; no postprocessing",
+    "module_scoring": "Mean black probability per known original module, threshold >0.5; quiet zone excluded",
+    "results": {
+      "one_epoch": {
+        "epoch": 1,
+        "validation_loss": 0.07900358270853758,
+        "optimizer_steps": 325,
+        "pixel_accuracy": 0.970564209274673,
+        "black_f1": 0.9459420303122664,
+        "black_precision": 0.9607461051571321,
+        "black_recall": 0.9315872622001654,
+        "decoding": {
+          "correct": 180,
+          "failed": 80,
+          "wrong payload": 0
+        },
+        "decode_success_rate": 0.6923076923076923,
+        "module_error_rate": 0.02175998604570033,
+        "recoveries_vs_raw": 25,
+        "regressions_vs_raw": 0
+      },
+      "ten_epoch_last": {
+        "epoch": 10,
+        "validation_loss": 0.01201713610339189,
+        "optimizer_steps": 3250,
+        "pixel_accuracy": 0.9954314460806732,
+        "black_f1": 0.9917560675379232,
+        "black_precision": 0.9895089648149252,
+        "black_recall": 0.9940133995037221,
+        "decoding": {
+          "correct": 242,
+          "failed": 18,
+          "wrong payload": 0
+        },
+        "decode_success_rate": 0.9307692307692308,
+        "module_error_rate": 0.0016919588348159778,
+        "recoveries_vs_raw": 87,
+        "regressions_vs_raw": 0,
+        "recoveries_vs_one_epoch": 62,
+        "regressions_vs_one_epoch": 0
+      },
+      "ten_epoch_best": {
+        "epoch": 9,
+        "validation_loss": 0.010653869327643407,
+        "optimizer_steps": 2925,
+        "pixel_accuracy": 0.9957255556571847,
+        "black_f1": 0.9922870012885944,
+        "black_precision": 0.9900112879362343,
+        "black_recall": 0.9945732009925559,
+        "decoding": {
+          "correct": 248,
+          "failed": 12,
+          "wrong payload": 0
+        },
+        "decode_success_rate": 0.9538461538461539,
+        "module_error_rate": 0.001029129600558172,
+        "recoveries_vs_raw": 93,
+        "regressions_vs_raw": 0,
+        "recoveries_vs_one_epoch": 68,
+        "regressions_vs_one_epoch": 0
+      },
+      "raw": {
+        "decoding": {
+          "correct": 155,
+          "failed": 105,
+          "wrong payload": 0
+        },
+        "decode_success_rate": 0.5961538461538461,
+        "module_error_rate": 0.03638583638583639
+      }
+    },
+    "by_radius": [
+      {
+        "radius": 0,
+        "pairs": 20,
+        "raw": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 1,
+        "pairs": 20,
+        "raw": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 2,
+        "pairs": 20,
+        "raw": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 3,
+        "pairs": 20,
+        "raw": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 4,
+        "pairs": 20,
+        "raw": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 5,
+        "pairs": 20,
+        "raw": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 6,
+        "pairs": 20,
+        "raw": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 7,
+        "pairs": 20,
+        "raw": {
+          "correct": 15,
+          "module_error_rate": 0.007029478458049887
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        }
+      },
+      {
+        "radius": 8,
+        "pairs": 20,
+        "raw": {
+          "correct": 0,
+          "module_error_rate": 0.027891156462585033
+        },
+        "one_epoch": {
+          "correct": 20,
+          "module_error_rate": 0.0
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.00034013605442176874
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.00034013605442176874
+        }
+      },
+      {
+        "radius": 9,
+        "pairs": 20,
+        "raw": {
+          "correct": 0,
+          "module_error_rate": 0.052380952380952375
+        },
+        "one_epoch": {
+          "correct": 0,
+          "module_error_rate": 0.00510204081632653
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.00011337868480725624
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.00011337868480725624
+        }
+      },
+      {
+        "radius": 10,
+        "pairs": 20,
+        "raw": {
+          "correct": 0,
+          "module_error_rate": 0.09523809523809525
+        },
+        "one_epoch": {
+          "correct": 0,
+          "module_error_rate": 0.02471655328798186
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.00022675736961451248
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.00022675736961451248
+        }
+      },
+      {
+        "radius": 11,
+        "pairs": 20,
+        "raw": {
+          "correct": 0,
+          "module_error_rate": 0.14478458049886617
+        },
+        "one_epoch": {
+          "correct": 0,
+          "module_error_rate": 0.09761904761904762
+        },
+        "ten_epoch_last": {
+          "correct": 20,
+          "module_error_rate": 0.0011337868480725624
+        },
+        "ten_epoch_best": {
+          "correct": 20,
+          "module_error_rate": 0.0007936507936507938
+        }
+      },
+      {
+        "radius": 12,
+        "pairs": 20,
+        "raw": {
+          "correct": 0,
+          "module_error_rate": 0.14569160997732425
+        },
+        "one_epoch": {
+          "correct": 0,
+          "module_error_rate": 0.1554421768707483
+        },
+        "ten_epoch_last": {
+          "correct": 2,
+          "module_error_rate": 0.02018140589569161
+        },
+        "ten_epoch_best": {
+          "correct": 8,
+          "module_error_rate": 0.011904761904761906
+        }
+      }
+    ],
+    "history": [
+      {
+        "epoch": 1.0,
+        "train_loss": 0.1307583774167758,
+        "validation_loss": 0.07900358292345817,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 228.47545154206455,
+        "validation_seconds": 18.05991387506947
+      },
+      {
+        "epoch": 2.0,
+        "train_loss": 0.06294267252374154,
+        "validation_loss": 0.0584315392618569,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 226.64032191690058,
+        "validation_seconds": 17.79943820927292
+      },
+      {
+        "epoch": 3.0,
+        "train_loss": 0.04170206145956539,
+        "validation_loss": 0.032661563874437256,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 228.6371901249513,
+        "validation_seconds": 18.39252037461847
+      },
+      {
+        "epoch": 4.0,
+        "train_loss": 0.026768452872146065,
+        "validation_loss": 0.024448670861490357,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 225.36266308370978,
+        "validation_seconds": 17.39364133309573
+      },
+      {
+        "epoch": 5.0,
+        "train_loss": 0.022294750266345753,
+        "validation_loss": 0.019801760208177328,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 232.67932170815766,
+        "validation_seconds": 18.888980791904032
+      },
+      {
+        "epoch": 6.0,
+        "train_loss": 0.01860977498765211,
+        "validation_loss": 0.015408460516790422,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 235.43374670902267,
+        "validation_seconds": 19.56096658296883
+      },
+      {
+        "epoch": 7.0,
+        "train_loss": 0.01584376846471479,
+        "validation_loss": 0.015310115539502405,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 250.0102786673233,
+        "validation_seconds": 19.236671790946275
+      },
+      {
+        "epoch": 8.0,
+        "train_loss": 0.01509595647058002,
+        "validation_loss": 0.014106987449542011,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 275.3030416248366,
+        "validation_seconds": 20.287147291004658
+      },
+      {
+        "epoch": 9.0,
+        "train_loss": 0.012215483768858788,
+        "validation_loss": 0.010653869384927581,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 276.4849261250347,
+        "validation_seconds": 21.587191083934158
+      },
+      {
+        "epoch": 10.0,
+        "train_loss": 0.010125894311568118,
+        "validation_loss": 0.01201713611370416,
+        "train_pairs": 1300.0,
+        "validation_pairs": 260.0,
+        "train_batches": 325.0,
+        "validation_batches": 65.0,
+        "train_seconds": 249.40703424997628,
+        "validation_seconds": 19.64308579172939
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "pair_id": "defocus_000002_r0",
+      "qr_id": "defocus_000002",
+      "radius": 0,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r1",
+      "qr_id": "defocus_000002",
+      "radius": 1,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r2",
+      "qr_id": "defocus_000002",
+      "radius": 2,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r3",
+      "qr_id": "defocus_000002",
+      "radius": 3,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r4",
+      "qr_id": "defocus_000002",
+      "radius": 4,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r5",
+      "qr_id": "defocus_000002",
+      "radius": 5,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r6",
+      "qr_id": "defocus_000002",
+      "radius": 6,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r7",
+      "qr_id": "defocus_000002",
+      "radius": 7,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r8",
+      "qr_id": "defocus_000002",
+      "radius": 8,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.024943310657596373
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r9",
+      "qr_id": "defocus_000002",
+      "radius": 9,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.061224489795918366
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r10",
+      "qr_id": "defocus_000002",
+      "radius": 10,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.10204081632653061
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r11",
+      "qr_id": "defocus_000002",
+      "radius": 11,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1383219954648526
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09297052154195011
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000002_r12",
+      "qr_id": "defocus_000002",
+      "radius": 12,
+      "expected_payload": "XTHV3A3ZMF8MDD",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14058956916099774
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14965986394557823
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.013605442176870748
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XTHV3A3ZMF8MDD",
+        "mer": 0.006802721088435374
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r0",
+      "qr_id": "defocus_000005",
+      "radius": 0,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r1",
+      "qr_id": "defocus_000005",
+      "radius": 1,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r2",
+      "qr_id": "defocus_000005",
+      "radius": 2,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r3",
+      "qr_id": "defocus_000005",
+      "radius": 3,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r4",
+      "qr_id": "defocus_000005",
+      "radius": 4,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r5",
+      "qr_id": "defocus_000005",
+      "radius": 5,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r6",
+      "qr_id": "defocus_000005",
+      "radius": 6,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r7",
+      "qr_id": "defocus_000005",
+      "radius": 7,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0045351473922902496
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r8",
+      "qr_id": "defocus_000005",
+      "radius": 8,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.02947845804988662
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r9",
+      "qr_id": "defocus_000005",
+      "radius": 9,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.05442176870748299
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r10",
+      "qr_id": "defocus_000005",
+      "radius": 10,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09750566893424037
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r11",
+      "qr_id": "defocus_000005",
+      "radius": 11,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14965986394557823
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.12698412698412698
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "G0FN9XUY41IBLJ",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000005_r12",
+      "qr_id": "defocus_000005",
+      "radius": 12,
+      "expected_payload": "G0FN9XUY41IBLJ",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15192743764172337
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.16780045351473924
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.031746031746031744
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.024943310657596373
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r0",
+      "qr_id": "defocus_000007",
+      "radius": 0,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r1",
+      "qr_id": "defocus_000007",
+      "radius": 1,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r2",
+      "qr_id": "defocus_000007",
+      "radius": 2,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r3",
+      "qr_id": "defocus_000007",
+      "radius": 3,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r4",
+      "qr_id": "defocus_000007",
+      "radius": 4,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r5",
+      "qr_id": "defocus_000007",
+      "radius": 5,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r6",
+      "qr_id": "defocus_000007",
+      "radius": 6,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r7",
+      "qr_id": "defocus_000007",
+      "radius": 7,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.013605442176870748
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r8",
+      "qr_id": "defocus_000007",
+      "radius": 8,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.031746031746031744
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r9",
+      "qr_id": "defocus_000007",
+      "radius": 9,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.061224489795918366
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.009070294784580499
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r10",
+      "qr_id": "defocus_000007",
+      "radius": 10,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09070294784580499
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r11",
+      "qr_id": "defocus_000007",
+      "radius": 11,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1360544217687075
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09750566893424037
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OH9SDBDW2PCN9T",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000007_r12",
+      "qr_id": "defocus_000007",
+      "radius": 12,
+      "expected_payload": "OH9SDBDW2PCN9T",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1360544217687075
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1473922902494331
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.027210884353741496
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.013605442176870748
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r0",
+      "qr_id": "defocus_000015",
+      "radius": 0,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r1",
+      "qr_id": "defocus_000015",
+      "radius": 1,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r2",
+      "qr_id": "defocus_000015",
+      "radius": 2,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r3",
+      "qr_id": "defocus_000015",
+      "radius": 3,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r4",
+      "qr_id": "defocus_000015",
+      "radius": 4,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r5",
+      "qr_id": "defocus_000015",
+      "radius": 5,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r6",
+      "qr_id": "defocus_000015",
+      "radius": 6,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r7",
+      "qr_id": "defocus_000015",
+      "radius": 7,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.009070294784580499
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r8",
+      "qr_id": "defocus_000015",
+      "radius": 8,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.034013605442176874
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r9",
+      "qr_id": "defocus_000015",
+      "radius": 9,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.049886621315192746
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r10",
+      "qr_id": "defocus_000015",
+      "radius": 10,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09977324263038549
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r11",
+      "qr_id": "defocus_000015",
+      "radius": 11,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.13378684807256236
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.10430839002267574
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "TB94874FRHOCN9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000015_r12",
+      "qr_id": "defocus_000015",
+      "radius": 12,
+      "expected_payload": "TB94874FRHOCN9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.13378684807256236
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15192743764172337
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.024943310657596373
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.013605442176870748
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r0",
+      "qr_id": "defocus_000031",
+      "radius": 0,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r1",
+      "qr_id": "defocus_000031",
+      "radius": 1,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r2",
+      "qr_id": "defocus_000031",
+      "radius": 2,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r3",
+      "qr_id": "defocus_000031",
+      "radius": 3,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r4",
+      "qr_id": "defocus_000031",
+      "radius": 4,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r5",
+      "qr_id": "defocus_000031",
+      "radius": 5,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r6",
+      "qr_id": "defocus_000031",
+      "radius": 6,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r7",
+      "qr_id": "defocus_000031",
+      "radius": 7,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.009070294784580499
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r8",
+      "qr_id": "defocus_000031",
+      "radius": 8,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.02040816326530612
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r9",
+      "qr_id": "defocus_000031",
+      "radius": 9,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.04308390022675737
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r10",
+      "qr_id": "defocus_000031",
+      "radius": 10,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09977324263038549
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.006802721088435374
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r11",
+      "qr_id": "defocus_000031",
+      "radius": 11,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14058956916099774
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.07936507936507936
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0045351473922902496
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000031_r12",
+      "qr_id": "defocus_000031",
+      "radius": 12,
+      "expected_payload": "OWGZRIXA11DPG8",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14285714285714285
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14512471655328799
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "OWGZRIXA11DPG8",
+        "mer": 0.015873015873015872
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r0",
+      "qr_id": "defocus_000040",
+      "radius": 0,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r1",
+      "qr_id": "defocus_000040",
+      "radius": 1,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r2",
+      "qr_id": "defocus_000040",
+      "radius": 2,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r3",
+      "qr_id": "defocus_000040",
+      "radius": 3,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r4",
+      "qr_id": "defocus_000040",
+      "radius": 4,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r5",
+      "qr_id": "defocus_000040",
+      "radius": 5,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r6",
+      "qr_id": "defocus_000040",
+      "radius": 6,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r7",
+      "qr_id": "defocus_000040",
+      "radius": 7,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0022675736961451248
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r8",
+      "qr_id": "defocus_000040",
+      "radius": 8,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r9",
+      "qr_id": "defocus_000040",
+      "radius": 9,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.047619047619047616
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r10",
+      "qr_id": "defocus_000040",
+      "radius": 10,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08390022675736962
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r11",
+      "qr_id": "defocus_000040",
+      "radius": 11,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.12698412698412698
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08843537414965986
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8OZCYWD14VE92M",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000040_r12",
+      "qr_id": "defocus_000040",
+      "radius": 12,
+      "expected_payload": "8OZCYWD14VE92M",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.12698412698412698
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14058956916099774
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.011337868480725623
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r0",
+      "qr_id": "defocus_000044",
+      "radius": 0,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r1",
+      "qr_id": "defocus_000044",
+      "radius": 1,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r2",
+      "qr_id": "defocus_000044",
+      "radius": 2,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r3",
+      "qr_id": "defocus_000044",
+      "radius": 3,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r4",
+      "qr_id": "defocus_000044",
+      "radius": 4,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r5",
+      "qr_id": "defocus_000044",
+      "radius": 5,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r6",
+      "qr_id": "defocus_000044",
+      "radius": 6,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r7",
+      "qr_id": "defocus_000044",
+      "radius": 7,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0045351473922902496
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r8",
+      "qr_id": "defocus_000044",
+      "radius": 8,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.027210884353741496
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r9",
+      "qr_id": "defocus_000044",
+      "radius": 9,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.045351473922902494
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.011337868480725623
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r10",
+      "qr_id": "defocus_000044",
+      "radius": 10,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08390022675736962
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.031746031746031744
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r11",
+      "qr_id": "defocus_000044",
+      "radius": 11,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.13378684807256236
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08616780045351474
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000044_r12",
+      "qr_id": "defocus_000044",
+      "radius": 12,
+      "expected_payload": "R1YXR2DHYLURTP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1360544217687075
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14285714285714285
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.006802721088435374
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "R1YXR2DHYLURTP",
+        "mer": 0.0045351473922902496
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r0",
+      "qr_id": "defocus_000065",
+      "radius": 0,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r1",
+      "qr_id": "defocus_000065",
+      "radius": 1,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r2",
+      "qr_id": "defocus_000065",
+      "radius": 2,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r3",
+      "qr_id": "defocus_000065",
+      "radius": 3,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r4",
+      "qr_id": "defocus_000065",
+      "radius": 4,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r5",
+      "qr_id": "defocus_000065",
+      "radius": 5,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r6",
+      "qr_id": "defocus_000065",
+      "radius": 6,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r7",
+      "qr_id": "defocus_000065",
+      "radius": 7,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r8",
+      "qr_id": "defocus_000065",
+      "radius": 8,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r9",
+      "qr_id": "defocus_000065",
+      "radius": 9,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.034013605442176874
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r10",
+      "qr_id": "defocus_000065",
+      "radius": 10,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09070294784580499
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.015873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r11",
+      "qr_id": "defocus_000065",
+      "radius": 11,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1360544217687075
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08390022675736962
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "RIUU9K9XJUY0BV",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000065_r12",
+      "qr_id": "defocus_000065",
+      "radius": 12,
+      "expected_payload": "RIUU9K9XJUY0BV",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1360544217687075
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14285714285714285
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.02040816326530612
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.009070294784580499
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r0",
+      "qr_id": "defocus_000103",
+      "radius": 0,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r1",
+      "qr_id": "defocus_000103",
+      "radius": 1,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r2",
+      "qr_id": "defocus_000103",
+      "radius": 2,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r3",
+      "qr_id": "defocus_000103",
+      "radius": 3,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r4",
+      "qr_id": "defocus_000103",
+      "radius": 4,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r5",
+      "qr_id": "defocus_000103",
+      "radius": 5,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r6",
+      "qr_id": "defocus_000103",
+      "radius": 6,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r7",
+      "qr_id": "defocus_000103",
+      "radius": 7,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.009070294784580499
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r8",
+      "qr_id": "defocus_000103",
+      "radius": 8,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.04081632653061224
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r9",
+      "qr_id": "defocus_000103",
+      "radius": 9,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.05668934240362812
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0045351473922902496
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r10",
+      "qr_id": "defocus_000103",
+      "radius": 10,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.10204081632653061
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.031746031746031744
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r11",
+      "qr_id": "defocus_000103",
+      "radius": 11,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1111111111111111
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000103_r12",
+      "qr_id": "defocus_000103",
+      "radius": 12,
+      "expected_payload": "JA2M0W10LBT3G2",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.17913832199546487
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.024943310657596373
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "JA2M0W10LBT3G2",
+        "mer": 0.011337868480725623
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r0",
+      "qr_id": "defocus_000104",
+      "radius": 0,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r1",
+      "qr_id": "defocus_000104",
+      "radius": 1,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r2",
+      "qr_id": "defocus_000104",
+      "radius": 2,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r3",
+      "qr_id": "defocus_000104",
+      "radius": 3,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r4",
+      "qr_id": "defocus_000104",
+      "radius": 4,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r5",
+      "qr_id": "defocus_000104",
+      "radius": 5,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r6",
+      "qr_id": "defocus_000104",
+      "radius": 6,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r7",
+      "qr_id": "defocus_000104",
+      "radius": 7,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r8",
+      "qr_id": "defocus_000104",
+      "radius": 8,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.024943310657596373
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r9",
+      "qr_id": "defocus_000104",
+      "radius": 9,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.03854875283446712
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0045351473922902496
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r10",
+      "qr_id": "defocus_000104",
+      "radius": 10,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08843537414965986
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r11",
+      "qr_id": "defocus_000104",
+      "radius": 11,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14965986394557823
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08843537414965986
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "QZW3C1QKBHB7S9",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000104_r12",
+      "qr_id": "defocus_000104",
+      "radius": 12,
+      "expected_payload": "QZW3C1QKBHB7S9",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15192743764172337
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15419501133786848
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.013605442176870748
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r0",
+      "qr_id": "defocus_000111",
+      "radius": 0,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r1",
+      "qr_id": "defocus_000111",
+      "radius": 1,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r2",
+      "qr_id": "defocus_000111",
+      "radius": 2,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r3",
+      "qr_id": "defocus_000111",
+      "radius": 3,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r4",
+      "qr_id": "defocus_000111",
+      "radius": 4,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r5",
+      "qr_id": "defocus_000111",
+      "radius": 5,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r6",
+      "qr_id": "defocus_000111",
+      "radius": 6,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r7",
+      "qr_id": "defocus_000111",
+      "radius": 7,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r8",
+      "qr_id": "defocus_000111",
+      "radius": 8,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.034013605442176874
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r9",
+      "qr_id": "defocus_000111",
+      "radius": 9,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.049886621315192746
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.006802721088435374
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r10",
+      "qr_id": "defocus_000111",
+      "radius": 10,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08616780045351474
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.027210884353741496
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r11",
+      "qr_id": "defocus_000111",
+      "radius": 11,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1360544217687075
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09977324263038549
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000111_r12",
+      "qr_id": "defocus_000111",
+      "radius": 12,
+      "expected_payload": "4LMCT64Z7W2SEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1383219954648526
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15419501133786848
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "4LMCT64Z7W2SEH",
+        "mer": 0.011337868480725623
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.011337868480725623
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r0",
+      "qr_id": "defocus_000117",
+      "radius": 0,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r1",
+      "qr_id": "defocus_000117",
+      "radius": 1,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r2",
+      "qr_id": "defocus_000117",
+      "radius": 2,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r3",
+      "qr_id": "defocus_000117",
+      "radius": 3,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r4",
+      "qr_id": "defocus_000117",
+      "radius": 4,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r5",
+      "qr_id": "defocus_000117",
+      "radius": 5,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r6",
+      "qr_id": "defocus_000117",
+      "radius": 6,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r7",
+      "qr_id": "defocus_000117",
+      "radius": 7,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r8",
+      "qr_id": "defocus_000117",
+      "radius": 8,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.024943310657596373
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0045351473922902496
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r9",
+      "qr_id": "defocus_000117",
+      "radius": 9,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.061224489795918366
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.015873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r10",
+      "qr_id": "defocus_000117",
+      "radius": 10,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09977324263038549
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.05442176870748299
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r11",
+      "qr_id": "defocus_000117",
+      "radius": 11,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.17233560090702948
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.11564625850340136
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "CCPRHVLZ049ENU",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000117_r12",
+      "qr_id": "defocus_000117",
+      "radius": 12,
+      "expected_payload": "CCPRHVLZ049ENU",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.17233560090702948
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.19954648526077098
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.015873015873015872
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r0",
+      "qr_id": "defocus_000118",
+      "radius": 0,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r1",
+      "qr_id": "defocus_000118",
+      "radius": 1,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r2",
+      "qr_id": "defocus_000118",
+      "radius": 2,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r3",
+      "qr_id": "defocus_000118",
+      "radius": 3,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r4",
+      "qr_id": "defocus_000118",
+      "radius": 4,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r5",
+      "qr_id": "defocus_000118",
+      "radius": 5,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r6",
+      "qr_id": "defocus_000118",
+      "radius": 6,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r7",
+      "qr_id": "defocus_000118",
+      "radius": 7,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.011337868480725623
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r8",
+      "qr_id": "defocus_000118",
+      "radius": 8,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r9",
+      "qr_id": "defocus_000118",
+      "radius": 9,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.049886621315192746
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r10",
+      "qr_id": "defocus_000118",
+      "radius": 10,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08390022675736962
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.011337868480725623
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r11",
+      "qr_id": "defocus_000118",
+      "radius": 11,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.12698412698412698
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08390022675736962
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "LQJIDKNWI5FLUL",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000118_r12",
+      "qr_id": "defocus_000118",
+      "radius": 12,
+      "expected_payload": "LQJIDKNWI5FLUL",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1292517006802721
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.12698412698412698
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.013605442176870748
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r0",
+      "qr_id": "defocus_000119",
+      "radius": 0,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r1",
+      "qr_id": "defocus_000119",
+      "radius": 1,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r2",
+      "qr_id": "defocus_000119",
+      "radius": 2,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r3",
+      "qr_id": "defocus_000119",
+      "radius": 3,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r4",
+      "qr_id": "defocus_000119",
+      "radius": 4,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r5",
+      "qr_id": "defocus_000119",
+      "radius": 5,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r6",
+      "qr_id": "defocus_000119",
+      "radius": 6,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r7",
+      "qr_id": "defocus_000119",
+      "radius": 7,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0045351473922902496
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r8",
+      "qr_id": "defocus_000119",
+      "radius": 8,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r9",
+      "qr_id": "defocus_000119",
+      "radius": 9,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.06349206349206349
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r10",
+      "qr_id": "defocus_000119",
+      "radius": 10,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.11564625850340136
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.015873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r11",
+      "qr_id": "defocus_000119",
+      "radius": 11,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14965986394557823
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09523809523809523
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "1RSRLA8S8HMBR5",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000119_r12",
+      "qr_id": "defocus_000119",
+      "radius": 12,
+      "expected_payload": "1RSRLA8S8HMBR5",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14965986394557823
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.02040816326530612
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r0",
+      "qr_id": "defocus_000120",
+      "radius": 0,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r1",
+      "qr_id": "defocus_000120",
+      "radius": 1,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r2",
+      "qr_id": "defocus_000120",
+      "radius": 2,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r3",
+      "qr_id": "defocus_000120",
+      "radius": 3,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r4",
+      "qr_id": "defocus_000120",
+      "radius": 4,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r5",
+      "qr_id": "defocus_000120",
+      "radius": 5,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r6",
+      "qr_id": "defocus_000120",
+      "radius": 6,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r7",
+      "qr_id": "defocus_000120",
+      "radius": 7,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r8",
+      "qr_id": "defocus_000120",
+      "radius": 8,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.02947845804988662
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0045351473922902496
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r9",
+      "qr_id": "defocus_000120",
+      "radius": 9,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.05442176870748299
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.015873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r10",
+      "qr_id": "defocus_000120",
+      "radius": 10,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09750566893424037
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.034013605442176874
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r11",
+      "qr_id": "defocus_000120",
+      "radius": 11,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15192743764172337
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.10884353741496598
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000120_r12",
+      "qr_id": "defocus_000120",
+      "radius": 12,
+      "expected_payload": "XQT4P501NOUHTC",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15192743764172337
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.013605442176870748
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "XQT4P501NOUHTC",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r0",
+      "qr_id": "defocus_000121",
+      "radius": 0,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r1",
+      "qr_id": "defocus_000121",
+      "radius": 1,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r2",
+      "qr_id": "defocus_000121",
+      "radius": 2,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r3",
+      "qr_id": "defocus_000121",
+      "radius": 3,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r4",
+      "qr_id": "defocus_000121",
+      "radius": 4,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r5",
+      "qr_id": "defocus_000121",
+      "radius": 5,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r6",
+      "qr_id": "defocus_000121",
+      "radius": 6,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r7",
+      "qr_id": "defocus_000121",
+      "radius": 7,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r8",
+      "qr_id": "defocus_000121",
+      "radius": 8,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r9",
+      "qr_id": "defocus_000121",
+      "radius": 9,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.045351473922902494
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r10",
+      "qr_id": "defocus_000121",
+      "radius": 10,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09750566893424037
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r11",
+      "qr_id": "defocus_000121",
+      "radius": 11,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14285714285714285
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.08616780045351474
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000121_r12",
+      "qr_id": "defocus_000121",
+      "radius": 12,
+      "expected_payload": "S1K9YE9O2M71HS",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14285714285714285
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14058956916099774
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.034013605442176874
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "S1K9YE9O2M71HS",
+        "mer": 0.009070294784580499
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r0",
+      "qr_id": "defocus_000125",
+      "radius": 0,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r1",
+      "qr_id": "defocus_000125",
+      "radius": 1,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r2",
+      "qr_id": "defocus_000125",
+      "radius": 2,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r3",
+      "qr_id": "defocus_000125",
+      "radius": 3,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r4",
+      "qr_id": "defocus_000125",
+      "radius": 4,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r5",
+      "qr_id": "defocus_000125",
+      "radius": 5,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r6",
+      "qr_id": "defocus_000125",
+      "radius": 6,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r7",
+      "qr_id": "defocus_000125",
+      "radius": 7,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.009070294784580499
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r8",
+      "qr_id": "defocus_000125",
+      "radius": 8,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.034013605442176874
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r9",
+      "qr_id": "defocus_000125",
+      "radius": 9,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.07029478458049887
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.006802721088435374
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r10",
+      "qr_id": "defocus_000125",
+      "radius": 10,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09977324263038549
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.04308390022675737
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r11",
+      "qr_id": "defocus_000125",
+      "radius": 11,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15419501133786848
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.11337868480725624
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "8DALFYO1750CEH",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000125_r12",
+      "qr_id": "defocus_000125",
+      "radius": 12,
+      "expected_payload": "8DALFYO1750CEH",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15419501133786848
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.17233560090702948
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.011337868480725623
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r0",
+      "qr_id": "defocus_000132",
+      "radius": 0,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r1",
+      "qr_id": "defocus_000132",
+      "radius": 1,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r2",
+      "qr_id": "defocus_000132",
+      "radius": 2,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r3",
+      "qr_id": "defocus_000132",
+      "radius": 3,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r4",
+      "qr_id": "defocus_000132",
+      "radius": 4,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r5",
+      "qr_id": "defocus_000132",
+      "radius": 5,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r6",
+      "qr_id": "defocus_000132",
+      "radius": 6,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r7",
+      "qr_id": "defocus_000132",
+      "radius": 7,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r8",
+      "qr_id": "defocus_000132",
+      "radius": 8,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.034013605442176874
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r9",
+      "qr_id": "defocus_000132",
+      "radius": 9,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.05442176870748299
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0022675736961451248
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r10",
+      "qr_id": "defocus_000132",
+      "radius": 10,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09070294784580499
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.031746031746031744
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r11",
+      "qr_id": "defocus_000132",
+      "radius": 11,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1564625850340136
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.10204081632653061
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0045351473922902496
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "75AUD9K9TR74QG",
+        "mer": 0.0022675736961451248
+      }
+    },
+    {
+      "pair_id": "defocus_000132_r12",
+      "qr_id": "defocus_000132",
+      "radius": 12,
+      "expected_payload": "75AUD9K9TR74QG",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1564625850340136
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_best": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r0",
+      "qr_id": "defocus_000139",
+      "radius": 0,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r1",
+      "qr_id": "defocus_000139",
+      "radius": 1,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r2",
+      "qr_id": "defocus_000139",
+      "radius": 2,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r3",
+      "qr_id": "defocus_000139",
+      "radius": 3,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r4",
+      "qr_id": "defocus_000139",
+      "radius": 4,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r5",
+      "qr_id": "defocus_000139",
+      "radius": 5,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r6",
+      "qr_id": "defocus_000139",
+      "radius": 6,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r7",
+      "qr_id": "defocus_000139",
+      "radius": 7,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0022675736961451248
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r8",
+      "qr_id": "defocus_000139",
+      "radius": 8,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.02947845804988662
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r9",
+      "qr_id": "defocus_000139",
+      "radius": 9,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.05442176870748299
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r10",
+      "qr_id": "defocus_000139",
+      "radius": 10,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.10430839002267574
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.022675736961451247
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r11",
+      "qr_id": "defocus_000139",
+      "radius": 11,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14512471655328799
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09523809523809523
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000139_r12",
+      "qr_id": "defocus_000139",
+      "radius": 12,
+      "expected_payload": "BMC97C7BO119XP",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.14512471655328799
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.018140589569160998
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "BMC97C7BO119XP",
+        "mer": 0.006802721088435374
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r0",
+      "qr_id": "defocus_000142",
+      "radius": 0,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r1",
+      "qr_id": "defocus_000142",
+      "radius": 1,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r2",
+      "qr_id": "defocus_000142",
+      "radius": 2,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r3",
+      "qr_id": "defocus_000142",
+      "radius": 3,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r4",
+      "qr_id": "defocus_000142",
+      "radius": 4,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r5",
+      "qr_id": "defocus_000142",
+      "radius": 5,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r6",
+      "qr_id": "defocus_000142",
+      "radius": 6,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r7",
+      "qr_id": "defocus_000142",
+      "radius": 7,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.006802721088435374
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r8",
+      "qr_id": "defocus_000142",
+      "radius": 8,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.024943310657596373
+      },
+      "one_epoch": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r9",
+      "qr_id": "defocus_000142",
+      "radius": 9,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.05215419501133787
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.009070294784580499
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r10",
+      "qr_id": "defocus_000142",
+      "radius": 10,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09070294784580499
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.031746031746031744
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r11",
+      "qr_id": "defocus_000142",
+      "radius": 11,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.1564625850340136
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.09297052154195011
+      },
+      "ten_epoch_last": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0
+      }
+    },
+    {
+      "pair_id": "defocus_000142_r12",
+      "qr_id": "defocus_000142",
+      "radius": 12,
+      "expected_payload": "3P15AHDBVZB0OI",
+      "raw": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "one_epoch": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.15873015873015872
+      },
+      "ten_epoch_last": {
+        "outcome": "failed",
+        "decoded_payload": "",
+        "mer": 0.013605442176870748
+      },
+      "ten_epoch_best": {
+        "outcome": "correct",
+        "decoded_payload": "3P15AHDBVZB0OI",
+        "mer": 0.0045351473922902496
+      }
+    }
+  ]
+}

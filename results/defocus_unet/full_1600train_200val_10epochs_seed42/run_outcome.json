@@ -1,0 +1,19 @@
+{
+  "training_stopped_by_user": true,
+  "planned_epochs": 10,
+  "completed_epochs": 2,
+  "interrupted_epoch": 3,
+  "partial_epoch_saved": false,
+  "best_checkpoint_epoch": 2,
+  "last_checkpoint_epoch": 2,
+  "completed_optimizer_steps": 10400,
+  "train_identity_count": 1600,
+  "validation_identity_count": 200,
+  "train_pairs_per_epoch": 20800,
+  "validation_pairs": 2600,
+  "test_set_used": false,
+  "comparison_stage": "complete",
+  "updated_utc": "2026-11-28T00:41:37.297322+00:00",
+  "validation_correct_decodes": 2600,
+  "comparison_file": "comparison_to_pilot.json"
+}

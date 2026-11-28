@@ -1,0 +1,40 @@
+{
+  "epochs": 10,
+  "batch_size": 4,
+  "learning_rate": 0.001,
+  "base_channels": 16,
+  "image_size": 320,
+  "seed": 42,
+  "num_workers": 0,
+  "threads": 4,
+  "device": "cpu",
+  "train_identities": 100,
+  "validation_identities": 20,
+  "max_train_batches": null,
+  "max_validation_batches": null,
+  "log_every": 100,
+  "output_dir": "/Users/Hector/Documents/Codex/2026-11-08/do-not-implement-any-code-yet/outputs/qr-code-restoration/results/defocus_unet/pilot_100train_20val_10epochs_seed42",
+  "resolved_device": "cpu",
+  "torch_version": "2.15.0",
+  "model": "DefocusUNet",
+  "model_config": {
+    "base_channels": 16
+  },
+  "parameter_count": 117985,
+  "input_convention": "grayscale: black=0, white=1",
+  "target_convention": "black=1, white=0",
+  "loss": "binary cross entropy with logits, excluding artificial padding",
+  "checkpoint_selection": "minimum validation masked BCE",
+  "run_scope": "train/validation development run",
+  "train_identity_count": 100,
+  "validation_identity_count": 20,
+  "train_pair_count": 1300,
+  "validation_pair_count": 260,
+  "manifest_sha256": {
+    "data/synthetic/defocus/splits/train.csv": "4f33f9370439a46903dea6d571f047a77ea9b21670173154f8c771a54ee64eba",
+    "data/synthetic/defocus/pairs/train.csv": "4b6ddabab6fa02ab98a668d4d035ed5f57a7cb7ceb0a2c5888ad0aae5e5da67c",
+    "data/synthetic/defocus/splits/validation.csv": "853dc7ddcc5c4903c2e609cf3644a4c702032e4e93410a3548f941bb13d3d621",
+    "data/synthetic/defocus/pairs/validation.csv": "6b83ee1c5fc6d665f2ad28762cc4bd20b5fe74463bf49197bd702760fa95a5e3"
+  },
+  "test_set_used": false
+}
