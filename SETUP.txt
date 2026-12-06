@@ -20,6 +20,42 @@ requirements.txt lists direct dependencies with their installed versions.
 requirements-lock.txt records all installed package versions for this Mac.
 Other platforms may require a separately resolved dependency set.
 
+Synthetic glare training data on UCSD DataHub
+
+Run from the project root in a fresh Python environment. The generator uses
+NumPy, headless OpenCV, qrcode, and tqdm.
+
+    python -m pip install -r requirements-glare-dataset.txt
+    python -m src.generation.generate_glare_dataset
+
+The default run writes 10,000 pairs under data/synthetic/glare/. The training
+split has 900 identities and 9,000 pairs. Validation has 100 identities and
+1,000 pairs. Each identity shares one clean target and finder mask across its
+10 distorted crops. Version 1-L, 290x290 pixels, 10 pixels per module, and a
+four-module quiet zone match the original clean dataset.
+
+manifest.csv records the split, identity, payload, artifact type, glare
+profile, and the three PNG paths relative to data/synthetic/glare/. Distorted
+PNGs are color and the two aligned targets are single-channel. Clean targets
+use black modules on white. Finder masks mark the black modules of the three
+7x7 finder patterns with 255 and all other pixels with 0. The two targets
+provide supervision for a dual-head model inspired by UP-Net (ETRI Journal,
+DOI 10.4218/etrij.2023-0540).
+
+Use --identities, --variants, --resolution, --seed, and --shadow-fraction to
+change the defaults. Other augmentation ranges are grouped in Augmentation in
+src/generation/generate_glare_dataset.py. Resolution changes preserve integer
+module widths and center the targets with padding. generation_config.json
+records the parameters used.
+
+The generator excludes IDs and payloads in images/clean/metadata.csv, which
+covers the printed-sheet photos. For additional test sets with known payloads,
+pass --exclude-manifest PATH for each CSV with qr_id and payload columns.
+The repo has no expected payload manifest for the BoofCV crops. The script
+refuses to overwrite an existing output directory. After an interrupted run,
+move the unfinished output directory aside before restarting. The generated
+dataset is ignored by Git.
+
 Synthetic defocus data (run from the project root):
     python -m src.generation.generate_qr
     python -m src.generation.blur_qr --splits train validation
