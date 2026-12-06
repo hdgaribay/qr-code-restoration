@@ -56,6 +56,41 @@ refuses to overwrite an existing output directory. After an interrupted run,
 move the unfinished output directory aside before restarting. The generated
 dataset is ignored by Git.
 
+Finder-lighting stress set
+
+From the repo root on DataHub with the original synthetic glare data present,
+generate the small evaluation set first.
+
+    python -m src.generation.generate_glare_stress
+
+This copies clean and finder targets from 24 existing validation identities
+and creates 48 matched lighting comparisons under data/synthetic/glare_stress/.
+Each identity gets one glare-only example and one with a soft shadow. All
+stress reflections cross a finder edge. For each row, control_path is an
+ordinary distorted crop with the same identity and artifact type, and
+distorted_path is its stronger, textured counterpart. Paths in the manifest
+are relative to the stress directory. Use this set for evaluation only.
+
+    python -m src.evaluation.evaluate_glare_unet \
+        --checkpoint results/glare_unet/full_bce/best.pt \
+        --stress-root data/synthetic/glare_stress \
+        --output-dir results/glare_unet/full_bce/eval_stress \
+        --device cpu --save-restored
+
+The evaluator reports exact payload matches for clean targets and for ordinary
+and stress inputs before and after restoration. With --save-restored, it also
+writes the paired restored PNGs and finder probability maps.
+
+When ready to generate a separate training dataset with the new preset, run
+
+    python -m src.generation.generate_glare_dataset --lighting realistic
+
+This writes under data/synthetic/glare_realistic/ and reuses the original
+identity split with the same seed, identity count, and exclusion manifests.
+Use --dataset data/synthetic/glare_realistic with the glare trainer. The
+lighting ranges are grouped in RealisticLighting. Photographed and BoofCV
+crops remain evaluation data.
+
 Synthetic defocus data (run from the project root):
     python -m src.generation.generate_qr
     python -m src.generation.blur_qr --splits train validation

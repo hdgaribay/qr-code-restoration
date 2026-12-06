@@ -16,6 +16,7 @@ from .generate_qr import BORDER, BOX_SIZE, PAYLOAD_LENGTH, VERSION
 
 
 OUTPUT_DIR = Path("data/synthetic/glare")
+REALISTIC_OUTPUT_DIR = Path("data/synthetic/glare_realistic")
 CLEAN_MANIFEST = Path("images/clean/metadata.csv")
 PHOTO_DIR = Path("images/cropped_photos")
 SYMBOL_MODULES = 21 + 4 * (VERSION - 1)
@@ -43,6 +44,17 @@ class Augmentation:
     shadow_feather: tuple = (0.012, 0.09)
     black_level: tuple = (0.02, 0.09)
     white_level: tuple = (0.76, 0.98)
+
+
+@dataclass(frozen=True)
+class RealisticLighting:
+    glare_strength: tuple = (0.85, 1.65)
+    gradient_amplitude: tuple = (0.14, 0.36)
+    shadow_depth: tuple = (0.32, 0.70)
+    shadow_feather: tuple = (0.015, 0.065)
+    finder_probability: float = 0.65
+    partial_probability: float = 0.75
+    partial_opacity: tuple = (0.78, 0.94)
 
 
 def excluded_identities(extra_manifests):
@@ -135,6 +147,75 @@ def distort(clean, profile, shadow, x, y, rng, config):
     return np.rint(lit * 255).astype(np.uint8), strength, depth
 
 
+def lighting_coordinates(resolution):
+    coordinates = (np.arange(resolution, dtype=np.float32) + 0.5) / resolution
+    return coordinates[None, :], coordinates[:, None]
+
+
+def finder_edge(resolution, rng):
+    """Return a point and an outward normal on one side of a finder ring."""
+    module = resolution // GRID_MODULES
+    padding = (resolution - GRID_MODULES * module) // 2
+    near = (padding + (BORDER + 3.5) * module) / resolution
+    far = (padding + (BORDER + SYMBOL_MODULES - 3.5) * module) / resolution
+    name, cx, cy = (("top_left", near, near), ("top_right", far, near),
+                    ("bottom_left", near, far))[int(rng.integers(3))]
+    nx, ny = ((1, 0), (-1, 0), (0, 1), (0, -1))[int(rng.integers(4))]
+    offset = rng.uniform(2.6, 3.9) * module / resolution
+    return name, cx + nx * offset, cy + ny * offset, nx, ny
+
+
+def noise_field(shape, grid, rng):
+    noise = rng.random((grid, grid), dtype=np.float32)
+    return cv2.resize(noise, shape[::-1], interpolation=cv2.INTER_LINEAR)
+
+
+def distort_realistic(clean, profile, shadow, x, y, rng, config, lighting, force_finder=False):
+    """Apply spatially varying illumination and textured specular glare without moving pixels."""
+    shape = clean.shape
+    angle = rng.uniform(0, 2 * np.pi)
+    gradient = (x - 0.5) * np.cos(angle) + (y - 0.5) * np.sin(angle)
+    illumination = 0.84 + rng.uniform(*lighting.gradient_amplitude) * gradient
+    illumination = illumination + 0.20 * (noise_field(shape, 4, rng) - 0.5)
+    white = rng.uniform(*config.white_level)
+    ink = rng.uniform(*config.black_level)
+    surface = np.clip(np.where(clean > 0, white, ink) * illumination, 0, 1)
+
+    finder = ""
+    if force_finder or rng.random() < lighting.finder_probability:
+        finder, cx, cy, nx, ny = finder_edge(shape[0], rng)
+        dx, dy = x - cx, y - cy
+        normal = nx * dx + ny * dy
+        tangent = -ny * dx + nx * dy
+        # A narrow highlight crosses a ring edge while leaving much of the finder exposed.
+        length, width = rng.uniform(0.055, 0.13), rng.uniform(0.014, 0.037)
+        slant = rng.uniform(-0.35, 0.35)
+        mask = np.exp(-0.5 * ((tangent / length) ** 2 + ((normal - slant * tangent) / width) ** 2))
+        profile = "finder_streak"
+    else:
+        cx, cy = rng.uniform(0.25, 0.75, size=2)
+        mask = glare_mask(profile, x, y, rng, config)
+
+    depth = 0.0
+    if shadow:
+        angle = rng.uniform(0, 2 * np.pi)
+        edge = (x - cx) * np.cos(angle) + (y - cy) * np.sin(angle)
+        edge += 0.07 * (noise_field(shape, 5, rng) - 0.5)
+        penumbra = 0.5 + 0.5 * np.tanh(edge / rng.uniform(*lighting.shadow_feather))
+        depth = rng.uniform(*lighting.shadow_depth)
+        surface *= 1 - depth * penumbra
+
+    # Mix fine reflection grain with coarser mottling inside the highlight envelope.
+    texture = 0.58 + 0.42 * noise_field(shape, 18, rng) + 0.23 * noise_field(shape, 88, rng)
+    strength = rng.uniform(*lighting.glare_strength)
+    opacity = mask * texture * strength
+    limit = rng.uniform(*lighting.partial_opacity) if rng.random() < lighting.partial_probability else 1.0
+    tint = rng.uniform(0.89, 1.0, size=3).astype(np.float32)
+    opacity = np.clip(opacity[:, :, None] * tint, 0, limit)
+    lit = 1 - (1 - surface[:, :, None]) * (1 - opacity)
+    return np.rint(lit * 255).astype(np.uint8), strength, depth, profile, finder
+
+
 def save_png(path, pixels):
     if not cv2.imwrite(str(path), pixels):
         raise OSError(f"Could not save {path}")
@@ -147,6 +228,7 @@ def main():
     parser.add_argument("--resolution", type=int, default=GRID_MODULES * BOX_SIZE)
     parser.add_argument("--seed", type=int, default=253)
     parser.add_argument("--shadow-fraction", type=float, default=0.2)
+    parser.add_argument("--lighting", choices=("original", "realistic"), default="original")
     parser.add_argument(
         "--exclude-manifest", action="append", type=Path, default=[],
         help="Additional held-out CSV with qr_id and payload columns. Can be repeated.",
@@ -164,15 +246,18 @@ def main():
     validation = set(split_rng.permutation(args.identities)[:validation_count])
     alphabet = list(string.ascii_uppercase + string.digits)
     config = Augmentation()
-    coordinates = (np.arange(args.resolution, dtype=np.float32) + 0.5) / args.resolution
-    x, y = coordinates[None, :], coordinates[:, None]
+    x, y = lighting_coordinates(args.resolution)
     shadow_count = round(args.variants * args.shadow_fraction)
+    realistic = args.lighting == "realistic"
+    output_dir = REALISTIC_OUTPUT_DIR if realistic else OUTPUT_DIR
+    lighting = RealisticLighting()
+    fields = (*FIELDS, "targeted_finder") if realistic else FIELDS
 
     # Reserve a new output root. A completed manifest is published only after every PNG is written.
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=False)
-    pending_manifest = OUTPUT_DIR / "manifest.csv.partial"
+    output_dir.mkdir(parents=True, exist_ok=False)
+    pending_manifest = output_dir / "manifest.csv.partial"
     with pending_manifest.open("x", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         with tqdm(total=args.identities * args.variants, unit="pair", desc="Synthetic glare") as progress:
             number = 0
@@ -190,27 +275,35 @@ def main():
 
                 split = "validation" if index in validation else "train"
                 folder = Path(split) / qr_id
-                (OUTPUT_DIR / folder).mkdir(parents=True)
+                (output_dir / folder).mkdir(parents=True)
                 clean_path, mask_path = folder / "clean.png", folder / "finder_mask.png"
                 clean, finder = render_targets(payload, args.resolution)
-                save_png(OUTPUT_DIR / clean_path, clean)
-                save_png(OUTPUT_DIR / mask_path, finder)
+                save_png(output_dir / clean_path, clean)
+                save_png(output_dir / mask_path, finder)
 
                 profiles = np.resize(glare_rng.permutation(PROFILES), args.variants)
                 glare_rng.shuffle(profiles)
                 shadow_indices = set(glare_rng.choice(args.variants, size=shadow_count, replace=False))
                 for variant, profile in enumerate(profiles):
                     shadow = variant in shadow_indices
-                    distorted, strength, depth = distort(clean, profile, shadow, x, y, glare_rng, config)
+                    extra = {}
+                    if realistic:
+                        distorted, strength, depth, profile, target = distort_realistic(
+                            clean, profile, shadow, x, y, glare_rng, config, lighting
+                        )
+                        extra["targeted_finder"] = target
+                    else:
+                        distorted, strength, depth = distort(clean, profile, shadow, x, y, glare_rng, config)
                     pair_id = f"{qr_id}_{variant + 1:03d}"
                     distorted_path = folder / f"{pair_id}.png"
-                    save_png(OUTPUT_DIR / distorted_path, distorted)
+                    save_png(output_dir / distorted_path, distorted)
                     writer.writerow({
                         "pair_id": pair_id, "qr_id": qr_id, "split": split, "payload": payload,
                         "artifact_type": "glare+shadow" if shadow else "glare",
                         "glare_profile": profile, "glare_strength": strength, "shadow_depth": depth,
                         "distorted_path": distorted_path.as_posix(), "clean_path": clean_path.as_posix(),
                         "finder_mask_path": mask_path.as_posix(),
+                        **extra,
                     })
                     progress.update()
 
@@ -223,9 +316,11 @@ def main():
         "exclusion_manifests": [str(path) for path in (CLEAN_MANIFEST, *args.exclude_manifest)],
         "augmentation": asdict(config),
     }
-    (OUTPUT_DIR / "generation_config.json").write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
-    pending_manifest.rename(OUTPUT_DIR / "manifest.csv")
-    print(f"Saved {args.identities * args.variants:,} pairs to {OUTPUT_DIR}")
+    if realistic:
+        settings["realistic_lighting"] = asdict(lighting)
+    (output_dir / "generation_config.json").write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    pending_manifest.rename(output_dir / "manifest.csv")
+    print(f"Saved {args.identities * args.variants:,} pairs to {output_dir}")
 
 
 if __name__ == "__main__":
