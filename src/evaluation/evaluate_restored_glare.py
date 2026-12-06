@@ -1,18 +1,18 @@
-import csv
 from collections import defaultdict
 from pathlib import Path
 
 import cv2
 
+if __package__:
+    from .qr_decode import decode_payload, load_expected_payloads
+else:
+    from qr_decode import decode_payload, load_expected_payloads
+
 
 input_dir = Path("images") / "glare_restored"
 metadata_path = Path("images") / "clean" / "metadata.csv"
 
-with metadata_path.open(newline="", encoding="utf-8") as file:
-    expected_payloads = {
-        row["qr_id"]: row["payload"]
-        for row in csv.DictReader(file)
-    }
+expected_payloads = load_expected_payloads(metadata_path)
 
 # e.g. images/glare_restored/qr_0001/ellipse/v1/qr_0001_glared_ellipse_v1_s1.5.png
 image_paths = sorted(
@@ -47,7 +47,7 @@ for image_path in image_paths:
         print(f"{image_path.name}: image could not be loaded")
         continue
 
-    decoded_payload, _, _ = decoder.detectAndDecode(image)
+    decoded_payload = decode_payload(decoder, image)
 
     correct = decoded_payload == expected_payload
     outcome = "correct" if correct else "failed"
