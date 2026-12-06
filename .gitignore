@@ -34,3 +34,4 @@ environment-check.json
 results/defocus_unet/*_run.log
 results/defocus_unet/*_status.json
 results/defocus_unet/*/comparison.log
+checkpoints/shdocs.pkl
