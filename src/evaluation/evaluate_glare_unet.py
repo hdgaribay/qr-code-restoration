@@ -15,7 +15,7 @@ from src.ml.glare_data import input_tensor, read_png
 from src.ml.glare_unet import GlareUNet, combined_black_probability
 
 
-METHODS = ("original", "method_d", "unet")
+METHODS = ("original", "method_d", "unet", "method_d_then_unet")
 
 
 @torch.inference_mode()
@@ -163,10 +163,13 @@ def main():
             counts = Counter()
             for path, expected in pairs:
                 original = read_png(path, cv2.IMREAD_COLOR)
+                classical = restore_classical(original)
                 restored = restore_unet(model, original, device, settings)
+                classical_bgr = cv2.cvtColor(classical, cv2.COLOR_GRAY2BGR)
+                restored_after_d = restore_unet(model, classical_bgr, device, settings)
                 row = {"group": group, "image": str(path), "expected_payload": expected,
                        "decoder": args.decoder, "checkpoint": str(args.checkpoint), "epoch": checkpoint["epoch"]}
-                for method, pixels in zip(METHODS, (original, restore_classical(original), restored)):
+                for method, pixels in zip(METHODS, (original, classical, restored, restored_after_d)):
                     status, payload = score(decoder, pixels, expected)
                     counts[method] += status == "decoded"
                     row[f"{method}_status"] = status
@@ -174,10 +177,13 @@ def main():
                 writer.writerow(row)
 
                 if args.save_restored:
-                    target = args.output_dir / "restored" / group / path.relative_to(root)
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    if not cv2.imwrite(str(target), restored):
-                        raise OSError(f"Could not write {target}")
+                    relative_path = path.relative_to(root)
+                    for folder, pixels in (("restored", restored),
+                                           ("restored_method_d_then_unet", restored_after_d)):
+                        target = args.output_dir / folder / group / relative_path
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        if not cv2.imwrite(str(target), pixels):
+                            raise OSError(f"Could not write {target}")
 
             criterion = "nonempty decode" if group == "boofcv" else "exact payload"
             print_rates(f"{group} ({criterion})", counts, len(pairs))
