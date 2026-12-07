@@ -1,12 +1,14 @@
-"""Train the dual-head glare U-Net on the synthetic train/validation manifest."""
+"""Train the glare U-Net on synthetic pairs or fine-tune it with aligned photo pairs."""
 
 import argparse
 import csv
+import hashlib
+import io
 import math
 from pathlib import Path
 
 import torch
-from torch.utils.data import DataLoader, Subset
+from torch.utils.data import ConcatDataset, DataLoader, Subset
 
 from src.ml.glare_data import DATASET_ROOT, load_splits
 from src.ml.glare_unet import GlareUNet, combined_black_probability, focal_tversky
@@ -79,6 +81,9 @@ def save_best(path, state):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DATASET_ROOT)
+    parser.add_argument("--photo-pairs", type=Path, help="Aligned photo train/validation dataset")
+    parser.add_argument("--init-checkpoint", type=Path, help="Start with weights from a pretrained checkpoint")
+    parser.add_argument("--replay-pairs", type=int, default=128, help="Fixed synthetic training subset for photo fine-tuning")
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--resume", action="store_true", help="Resume this run from last.pt")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
@@ -104,7 +109,7 @@ def main():
     positive = (args.epochs, args.batch_size, args.base_channels, args.learning_rate,
                 args.alpha, args.beta, args.gamma, args.early_stop_patience)
     nonnegative = (args.workers, args.weight_decay, args.seed, args.qr_weight,
-                   args.finder_weight, args.lr_patience)
+                   args.finder_weight, args.lr_patience, args.replay_pairs)
     if not all(math.isfinite(value) and value > 0 for value in positive) or not all(
         math.isfinite(value) and value >= 0 for value in nonnegative
     ):
@@ -115,15 +120,41 @@ def main():
         parser.error("--overfit-samples must be between 1 and the batch size")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA unavailable. Request a DataHub GPU or use --device cpu.")
+    if args.photo_pairs and not args.init_checkpoint:
+        parser.error("Photo fine-tuning requires --init-checkpoint, including when resuming")
+    if args.photo_pairs and args.overfit_samples is not None:
+        parser.error("Choose photo fine-tuning or the synthetic overfit check")
 
     device = torch.device(args.device)
     amp = device.type == "cuda" and not args.no_amp
     train, validation, manifest_hash = load_splits(args.dataset)
     settings = {
         key: value for key, value in vars(args).items()
-        if key not in {"dataset", "run_dir", "resume", "epochs", "workers", "device", "no_amp"}
+        if key not in {"dataset", "run_dir", "resume", "epochs", "workers", "device", "no_amp",
+                       "photo_pairs", "init_checkpoint", "replay_pairs"}
     }
     settings.update(manifest_sha256=manifest_hash, resolution=train.resolution, amp=amp)
+    if args.init_checkpoint:
+        settings["init_checkpoint_sha256"] = hashlib.sha256(args.init_checkpoint.read_bytes()).hexdigest()
+    if args.photo_pairs:
+        photos, photo_validation, photo_hash = load_splits(args.photo_pairs)
+        if photos.resolution != train.resolution:
+            raise ValueError("Synthetic and photo datasets must use the same resolution")
+        photo_splits = (args.photo_pairs / "photo_splits.csv").read_bytes()
+        photo_rows = list(csv.DictReader(io.StringIO(photo_splits.decode("utf-8"), newline="")))
+        with (args.dataset / "manifest.csv").open(newline="", encoding="utf-8") as file:
+            synthetic_payloads = {row["payload"] for row in csv.DictReader(file)}
+        if synthetic_payloads.intersection(row["payload"] for row in photo_rows):
+            raise ValueError("Synthetic and photographed payloads must be disjoint")
+        replay_count = min(args.replay_pairs, len(train))
+        replay_rng = torch.Generator().manual_seed(args.seed)
+        replay = torch.randperm(len(train), generator=replay_rng)[:replay_count].tolist()
+        train = ConcatDataset([photos, Subset(train, replay)])
+        validation = photo_validation
+        settings.update(photo_manifest_sha256=photo_hash, replay_pairs=replay_count,
+                        photo_split_sha256=hashlib.sha256(photo_splits).hexdigest())
+        print(f"Fine-tuning on {len(photos)} photo pairs and {replay_count} synthetic replay pairs; "
+              f"validating on {len(validation)} aligned photos.", flush=True)
     monitor_name = "validation"
     if args.overfit_samples is not None:
         if args.overfit_samples > len(train):
@@ -141,10 +172,16 @@ def main():
     train_loader = DataLoader(train, shuffle=True, generator=shuffle_rng, **loader_options)
     validation_loader = DataLoader(validation, **loader_options)
     model = GlareUNet(args.base_channels).to(device)
+    if args.init_checkpoint and not args.resume:
+        pretrained = torch.load(args.init_checkpoint, map_location="cpu", weights_only=True)
+        if any(pretrained["settings"][key] != settings[key] for key in ("base_channels", "resolution")):
+            raise ValueError("Pretrained checkpoint resolution and channel count must match the run")
+        model.load_state_dict(pretrained["model"])
+        del pretrained
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.learning_rate, weight_decay=args.weight_decay)
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, factor=0.5, patience=args.lr_patience)
     scaler = torch.cuda.amp.GradScaler(enabled=amp)
-    
+
     last_path = args.run_dir / "last.pt"
     best_path = args.run_dir / "best.pt"
     history_path = args.run_dir / "history.csv"

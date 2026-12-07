@@ -91,6 +91,45 @@ Use --dataset data/synthetic/glare_realistic with the glare trainer. The
 lighting ranges are grouped in RealisticLighting. Photographed and BoofCV
 crops remain evaluation data.
 
+G/GS photo fine-tuning pilot
+
+From the repo root on DataHub, prepare the split and aligned photo targets.
+This workflow needs the original G/GS crops, original clean targets, the
+realistic synthetic dataset, and the synthetic-only checkpoint.
+
+    python -m src.generation.prepare_glare_photos
+
+The preparation script assigns identities to roughly 60% train, 20%
+validation, and 20% test before checking Method D. It uses Method D only to
+select and locate usable train/validation crops. The known clean QR image
+provides the reconstruction target and the finder mask. The preparation
+audit records rejected alignments and reserves every test crop without
+decoding it. BoofCV remains evaluation-only.
+
+    python -m src.ml.train_glare \
+        --dataset data/synthetic/glare_realistic \
+        --photo-pairs data/glare_photo_pairs \
+        --init-checkpoint results/glare_unet/realistic_bce/best.pt \
+        --run-dir results/glare_unet/real_finetune \
+        --replay-pairs 128 --batch-size 8 --epochs 20 --learning-rate 0.0001
+
+The run mixes aligned training photos with a fixed random subset of synthetic
+training pairs and selects a checkpoint using aligned validation photos.
+Resume with the same settings and --resume. Keep the original synthetic-only
+checkpoint so the comparison can verify which weights initialized this run.
+
+    python -m src.evaluation.compare_glare_finetune \
+        --baseline results/glare_unet/realistic_bce/best.pt \
+        --finetuned results/glare_unet/real_finetune/best.pt \
+        --output-dir results/glare_unet/real_finetune/eval_test
+
+The comparison includes every reserved test crop, including failures of
+Method D or corner detection. Both U-Nets receive the same normalized input
+whenever corners are available. It reports standalone methods and both
+Method D fallback pipelines. These photos have been used in earlier project
+diagnostics, so treat this as an identity-held-out pilot. Use new captures
+for a final external test. Generated data and run outputs are Git-ignored.
+
 Synthetic defocus data (run from the project root):
     python -m src.generation.generate_qr
     python -m src.generation.blur_qr --splits train validation
