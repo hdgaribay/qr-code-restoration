@@ -1,0 +1,72 @@
+PRESENTATION OUTLINE — SIX SLIDES
+Matched Richardson–Lucy and camera-aware U-Net comparison
+Use the improved 600-step camera-aware checkpoint name throughout.
+Each slide is designed for approximately 45–75 seconds of explanation.
+
+SLIDE 1 — A matched comparison on 51 real-photo QR crops
+On-slide text:
+• Five conditions: B (20), BS (13), BG (11), BSG (3), severe B (4).
+• Same aligned crops, local normalization, binary threshold, and QR grid readout.
+• Primary metrics: exact-payload decode rate, body module error, processing time.
+Visual: a compact pipeline, or one camera crop → normalized input → RL40 / U-Net → common grid readout.
+Footnote: One source photo per condition; 20 repeated QR identities. B = blur, S = shadow, G = glare.
+Speaker notes: We kept only crops where every named impairment visibly intersected the QR body. The comparison uses the same 51 crops for both methods. RL uses a fixed input-estimated disk PSF and 40 iterations; the neural method is the camera-aware fine-tuned U-Net. The digital target supplies scoring bits, not restoration or readout values. This setup tests a geometry-assisted pipeline, because registration and grid readout use known QR geometry.
+
+SLIDE 2 — U-Net’s gains were concentrated in shadow and severe blur
+On-slide text:
+• Blur alone: both methods 20/20 (100%).
+• Blur + shadow: RL40 1/13 (7.7%); U-Net 6/13 (46.2%).
+• Severe blur: RL40 0/4; U-Net 3/4 (75.0%).
+Visual: figures/fig1a_decode_rates.png (or editable SVG).
+Footnote: Rates are after shared grid readout. BG: 1/11 each; BSG: 0/3 each. Descriptive crop results.
+Speaker notes: The strongest observation is condition-specific rather than a universal U-Net win. Both pipelines recover every blur-only crop and every module in those codes. U-Net adds five successes under shadow and three under severe blur relative to RL40. These small sample sizes matter: the severe-blur result consists of three successes, not a stable estimate of 75 percent population accuracy. Glare and the triple impairment remain difficult.
+
+SLIDE 3 — Module error and paired examples reveal different failure patterns
+On-slide text:
+• BS mean MER: RL40 3.75%; U-Net 2.25%.
+• BG mean MER: RL40 6.20%; U-Net 7.36%; each decodes a different code.
+• BSG: both fail, with mean MER approximately 25–27%.
+Visual: figures/fig1b_module_error.png; use figures/fig2_selected_outcomes.png as a companion or backup slide.
+Footnote: MER = wrong voted modules / 441 body modules; quiet zone excluded. Lower is better.
+Speaker notes: Average module error is useful but does not replace decoding. Under glare, the two methods have the same decode count but succeed on different identities. RL40 also has lower average module error in that condition. The fixed 20-iteration RL sensitivity run decodes two glare crops despite slightly higher average error. Thus, a lower mean error or more iterations does not ensure a higher decode count. Example panels show successes and failures rather than only favorable cases.
+
+SLIDE 4 — Grid readout is part of the measured improvement
+On-slide text:
+• U-Net BS: direct binary 0/13 → shared grid 6/13.
+• U-Net severe blur: direct binary 2/4 → shared grid 3/4.
+• IMG_3345 complete codes: 0010, 0011, 0014, 0015; U-Net decodes the first three.
+Visual: figures/fig3_all_severe_blur.png; show all four rows, or split into two slides if labels become too small.
+Footnote: Known 21×21 grid; no target-bit filling or finder insertion. Partially captured neighbors excluded.
+Speaker notes: The final decode rates belong to restoration plus grid readout. Majority voting makes one module decision per known grid cell and renders it cleanly. MER already uses those votes, so it stays unchanged when grid rendering improves decoding. This points to the importance of presentation for the decoder but does not establish which internal detector stage failed. We verified that the severe-blur image contains the middle four complete codes at reference rows three to four and columns two to three.
+
+SLIDE 5 — Why the methods differ, and what they cost
+On-slide text:
+• RL: strong under compatible defocus; fixed PSF and nonlinear illumination changes can mismatch its model.
+• U-Net: learned QR structure and camera-aware augmentation help; glare and clipping remain unresolved.
+• Median CPU processing: RL20 63.26 ms; U-Net 84.05 ms; RL40 109.93 ms.
+Visual: figures/fig4_processing_latency.png.
+Footnote: Timing excludes decoding, I/O, loading, PSF calibration, and training. Explanations are plausible mechanisms, not isolated causal findings.
+Speaker notes: The original blur-only model was trained on an idealized degradation, so combined real impairments were outside that training distribution. The improved model already includes synthetic shadow and glare, so its remaining failures cannot be blamed only on never seeing those categories. Input polarity, range, and padding matched training. A remaining synthetic-to-real degradation mismatch is plausible. U-Net is faster than RL40 here, but RL20 is the fastest implementation measured. Shared preprocessing was selected primarily for U-Net, so this is not a best-tuned comparison of all possible variants.
+
+SLIDE 6 — Promising pilot results; independent real-photo validation is next
+On-slide text:
+• One photo per condition; 51 crops share only 20 QR identities.
+• BSG n=3 and severe B n=4; prior dataset reuse and known-grid assistance limit generalization claims.
+• Next: independent captures, a locked test split, calibrated blur, and realistic camera degradations.
+Visual: short limitations callout or reuse the per-condition counts beside the take-home statement.
+Take-home: Camera-aware U-Net + grid helped with shadow and severe blur; RL stayed competitive for blur alone and recovered a different glare case. Both failed the triple impairment.
+Speaker notes: These are descriptive results from a curated pilot. Conditions also differ in retained codes and blur severity, so this does not isolate the effect of adding shadow or glare. Five identity groups informed preprocessing, and the other 15 were previously seen; they are an audit rather than a pristine final test. For example, U-Net’s only full-set glare success was in development. A new capture-level test is the priority before making a broad accuracy claim.
+
+BACKUP METRICS / QUESTIONS
+• Report correct/N alongside every percentage, including zero-success conditions.
+• Primary tables: condition-specific decoding + mean MER; direct-versus-grid counts; median/IQR latency.
+• Supplementary: median MER, finder MER, black-module F1, paired outcomes, wrong payloads (0 for both primary methods), RL20 sensitivity, previously seen audit.
+• Avoid a headline pooled accuracy: condition counts are unequal and blur-only crops dominate.
+• Avoid photographic PSNR/SSIM claims: the target is digital, not a matched clean photograph.
+• Avoid statistical significance or population confidence claims from correlated crop-level observations.
+• Do not label the current checkpoint “blur-only”; that describes the original model, not this comparison.
+
+BACKGROUND SOURCES FOR SPEAKER NOTES
+Richardson (1972), Bayesian-Based Iterative Method of Image Restoration, https://doi.org/10.1364/JOSA.62.000055.
+Zhang et al. (2021), Designing a Practical Degradation Model for Deep Blind Image Super-Resolution, https://openaccess.thecvf.com/content/ICCV2021/html/Zhang_Designing_a_Practical_Degradation_Model_for_Deep_Blind_Image_Super-Resolution_ICCV_2021_paper.html.
+These support general model/degradation context; all QR results come from the saved local experiment.
