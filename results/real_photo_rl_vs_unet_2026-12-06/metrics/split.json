@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "development_ids": [
+    "qr_0002",
+    "qr_0009",
+    "qr_0012",
+    "qr_0014",
+    "qr_0020"
+  ],
+  "audit_ids": [
+    "qr_0001",
+    "qr_0003",
+    "qr_0004",
+    "qr_0005",
+    "qr_0006",
+    "qr_0007",
+    "qr_0008",
+    "qr_0010",
+    "qr_0011",
+    "qr_0013",
+    "qr_0015",
+    "qr_0016",
+    "qr_0017",
+    "qr_0018",
+    "qr_0019"
+  ],
+  "scope": "Five identity groups for selecting preprocessing; remaining fifteen are a previously evaluated audit set, not an untouched test. Every condition/repeat of an identity remains grouped.",
+  "reserved_synthetic_test_used": false,
+  "selection_manifest_sha256": "a0732cb7db91595c96af18d1ab6bc1df93c1206307f9b3cb6652f30cba8c37a0"
+}

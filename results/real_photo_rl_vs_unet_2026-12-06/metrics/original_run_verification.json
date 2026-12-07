@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "included_crops": 51,
+  "all_methods_use_identical_pair_ids": true,
+  "same_preprocessed_pixels_for_rl_and_unet": true,
+  "same_binary_threshold_and_module_voting": true,
+  "unet_direct_outputs_reproduced_bit_for_bit": 51,
+  "unet_grid_outputs_reproduced_bit_for_bit": 51,
+  "saved_grid_png_decode_checks": 204,
+  "all_saved_pngs_equal_generated_pixels": true,
+  "target_module_values_used_only_for_metrics": true,
+  "frozen_selection_unchanged": true,
+  "model_checkpoint_unchanged": true,
+  "reserved_test_used": false,
+  "training_performed": false,
+  "gallery_local_dependencies_verified": 213,
+  "side_by_side_panels": 51,
+  "preserved_source_jpeg_checksums_verified": 12,
+  "selected_source_jpeg_checksums_verified": 6,
+  "bundled_model_matches_evaluated_checkpoint": true,
+  "bundled_psf_evidence_matches_frozen_estimates": true
+}

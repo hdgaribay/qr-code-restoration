@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-12-06T21:33:16.338992+00:00",
+  "scope": "Matched physical pipelines: frozen common normalization and grid readout",
+  "selection_sha256": "a0732cb7db91595c96af18d1ab6bc1df93c1206307f9b3cb6652f30cba8c37a0",
+  "roster_sha256": "fd2a67f83ff61493189e8b1c78984e9d74216c8894403dae0002038917ec2eb1",
+  "unet_checkpoint_sha256": "16e3ba81fa63ad354fcbc91453bc71470c57ada8bb3daba10d3ba9497e988ed7",
+  "unet_checkpoint": "<original-local-capture>/unet_transfer_diagnosis_2026-12-06/improved_comparison/model/camera_best.pt",
+  "unet_training": "Existing 600-step synthetic-only camera-aware fine-tune; no training in this comparison",
+  "preprocessing": {
+    "pipeline": "camera-aware U-Net + local normalization + module-grid vote",
+    "checkpoint": "model/camera_best.pt",
+    "checkpoint_sha256": "16e3ba81fa63ad354fcbc91453bc71470c57ada8bb3daba10d3ba9497e988ed7",
+    "normalization": "local_range_51",
+    "gamma_after_normalization": 1.0,
+    "qr_readout": "grid_vote",
+    "qr_readout_uses_target_module_values": false,
+    "qr_readout_uses_known_geometry": true,
+    "image_size": 290,
+    "pad_to": 320,
+    "pad_value": 1.0,
+    "black_probability_threshold": 0.5,
+    "selection": "Most exact development decodes, five identity groups; fixed synthetic-validation selected model. Postprocessing exploration is not a pristine test."
+  },
+  "psf_estimates_sha256": "b4857d5aa90dd7b8f906ea4b7b0abda2095681e0a3fa752fb9b12ec524a208a6",
+  "psf_estimates": {
+    "D": {
+      "radius_px": 7,
+      "accepted_finders": 60,
+      "median_radius": 7.0,
+      "radius_quartiles": [
+        6.0,
+        7.0
+      ],
+      "radius_histogram": {
+        "6": 28,
+        "7": 32
+      }
+    },
+    "DS": {
+      "radius_px": 8,
+      "accepted_finders": 20,
+      "median_radius": 8.0,
+      "radius_quartiles": [
+        8.0,
+        8.25
+      ],
+      "radius_histogram": {
+        "7": 2,
+        "8": 13,
+        "9": 5
+      }
+    },
+    "DG": {
+      "radius_px": 7,
+      "accepted_finders": 38,
+      "median_radius": 7.0,
+      "radius_quartiles": [
+        7.0,
+        8.0
+      ],
+      "radius_histogram": {
+        "6": 3,
+        "7": 21,
+        "8": 14
+      }
+    },
+    "DSG": {
+      "radius_px": 10,
+      "accepted_finders": 18,
+      "median_radius": 10.0,
+      "radius_quartiles": [
+        10.0,
+        11.0
+      ],
+      "radius_histogram": {
+        "9": 1,
+        "10": 9,
+        "11": 8
+      }
+    },
+    "D_severe_partial": {
+      "radius_px": 11,
+      "accepted_finders": 7,
+      "median_radius": 11.0,
+      "radius_quartiles": [
+        11.0,
+        11.0
+      ],
+      "radius_histogram": {
+        "10": 1,
+        "11": 6
+      }
+    }
+  },
+  "rl_iterations": [
+    20,
+    40
+  ],
+  "primary_rl_iterations": 40,
+  "rl_model": "Existing uniform-disk RL, float64, white padding 2*radius; clip=False then clip [0,1]",
+  "parameter_selection": "No new decoding-guided tuning. Shared preprocessing/readout were chosen previously on five development identity groups, primarily for U-Net; held fixed here as requested.",
+  "pixel_threshold": "U-Net black probability >0.5; RL/normalized black intensity (1-white).astype(float32)>0.5",
+  "common_readout": "Identical qr_readout(binary,grid_vote): majority of predicted black pixels in each 10x10 cell; 21x21 body; four-module white border. No target module values or finder insertion.",
+  "module_metrics": "Common hard pixel threshold and per-cell majority; compare 441 body modules, quiet zone excluded. Finder metric uses three 7x7 finder blocks (147 cells).",
+  "timing": "Batch size 1, CPU; two PyTorch/OpenCV threads, three warmup rounds; alternating method order. Median/IQR over crops. Processing = common preprocessing + restoration + threshold/grid; excludes file IO, model loading, decoder, PSF calibration and training.",
+  "confidence_intervals": "Wilson 95% over observed crop outcomes only; descriptive. Single-photo clustering and prior data use prevent population/generalization inference.",
+  "versions": {
+    "numpy": "2.5.4",
+    "opencv": "5.0.0",
+    "torch": "2.15.0",
+    "scipy": "1.18.1",
+    "scikit_image": "0.26.0"
+  },
+  "hardware": {
+    "machine": "arm64",
+    "processor": "arm",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "device": "CPU",
+    "threads": 2
+  },
+  "normalization_code_sha256": "c09e34b589cf3dc2f7176d344184f18107a0ad19fc225a7d06e61fd06181c16a",
+  "readout_code_sha256": "84f2695e12d5b5797b9decc5487c0e771c67198e5e4ae193c6a21332f40608e1",
+  "reserved_synthetic_test_used": false,
+  "training_performed": false
+}

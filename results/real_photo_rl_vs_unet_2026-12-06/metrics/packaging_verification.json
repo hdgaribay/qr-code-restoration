@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "included_cases": 51,
+  "comparison_panels": 51,
+  "individual_pngs": 816,
+  "source_photos_and_reference": 6,
+  "local_links_checked": 557,
+  "copied_files_hash_verified": 897,
+  "restoration_rerun": false,
+  "model_weights_bundled": false,
+  "absolute_home_paths_removed_from_json": true,
+  "original_images_unchanged": true,
+  "document_materials_removed": true
+}

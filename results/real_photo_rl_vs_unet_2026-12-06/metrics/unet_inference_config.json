@@ -1,0 +1,15 @@
+{
+  "pipeline": "camera-aware U-Net + local normalization + module-grid vote",
+  "checkpoint": "model/camera_best.pt",
+  "checkpoint_sha256": "16e3ba81fa63ad354fcbc91453bc71470c57ada8bb3daba10d3ba9497e988ed7",
+  "normalization": "local_range_51",
+  "gamma_after_normalization": 1.0,
+  "qr_readout": "grid_vote",
+  "qr_readout_uses_target_module_values": false,
+  "qr_readout_uses_known_geometry": true,
+  "image_size": 290,
+  "pad_to": 320,
+  "pad_value": 1.0,
+  "black_probability_threshold": 0.5,
+  "selection": "Most exact development decodes, five identity groups; fixed synthetic-validation selected model. Postprocessing exploration is not a pristine test."
+}
