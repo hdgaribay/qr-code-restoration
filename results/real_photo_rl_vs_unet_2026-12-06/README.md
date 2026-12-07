@@ -1,6 +1,6 @@
 # Real-photo QR restoration: RL vs camera-aware U-Net
 
-Results from the matched comparison evaluated on 6 December 2026. This folder is self-contained for browsing on GitHub or locally. All image and document links are relative.
+Results from the matched comparison evaluated on 6 December 2026. This folder is self-contained for browsing on GitHub or locally. All image and metric links are relative.
 
 **Main finding:** U-Net plus shared QR grid readout helped most with blur + shadow and severe blur. Both primary methods recovered all blur-only crops. Glare remained difficult, and neither decoded the three triple-impairment crops.
 
@@ -18,7 +18,7 @@ B = blur, S = shadow, G = glare. The U-Net is the improved **600-step camera-awa
 
 MER = incorrect voted body modules / 441; quiet zone excluded. Decode success requires the exact expected payload. Failures remain in the denominator. No target values or finder templates are used to fill predicted modules.
 
-![Exact-payload decoding and module error by condition](figures/fig1_condition_comparison.png)
+![Exact-payload decoding and module error by condition](figures/decoding_and_module_error.png)
 
 ## Browse every comparison
 
@@ -38,7 +38,7 @@ The seven columns in each full comparison are **camera RGB crop → shared norma
 
 IMG_3345 contains four complete codes: **0010, 0011, 0014, and 0015**, at rows 3–4 and columns 2–3 of the supplied 5×4 reference sheet. Partially framed neighboring codes are excluded. U-Net + grid decodes 0010, 0011, and 0014; RL40 + grid decodes none.
 
-![All four complete severe-blur crops](figures/fig3_all_severe_blur.png)
+![All four complete severe-blur crops](figures/severe_blur_side_by_side.jpg)
 
 ## Files and figures
 
@@ -49,25 +49,18 @@ real_photo_rl_vs_unet_2026-12-06/
 ├── comparisons/              # All 51 labeled panels and condition READMEs
 ├── crops/                    # Lossless camera inputs and every saved method output
 ├── source_photos/            # Five selected source photographs + digital sheet
-├── figures/                  # Charts and selected comparisons, PNG/SVG
+├── figures/                  # Original analysis charts and severe-blur comparison
 ├── metrics/                  # Condition summaries, per-crop records, settings and audit
 ├── reference_modules/        # Twenty digital 21×21 module arrays and identity mapping
-├── reports/                  # Editable report, slide notes, captions and metric guide
 └── manifest.json             # File inventory, sizes and SHA-256 checksums
 ```
 
-### Report and presentation
+### Analysis figures and metrics
 
-- [Editable Results and Discussion (.docx)](reports/Results_and_Discussion.docx)
-- [Copyable report text](reports/Results_and_Discussion.txt)
-- [Six-slide outline and speaker notes](reports/Presentation_Slide_Outline.txt)
-- [Figure captions](reports/Figure_Captions.txt)
-- [Metrics guide and supporting tables](reports/Metrics_Guide.txt)
-- [Figure 1a: decoding rates](figures/fig1a_decode_rates.png) ([SVG](figures/fig1a_decode_rates.svg))
-- [Figure 1b: mean module error](figures/fig1b_module_error.png) ([SVG](figures/fig1b_module_error.svg))
-- [Figure 2: U-Net-only, RL-only and shared-failure examples](figures/fig2_selected_outcomes.png)
-- [Figure 3: all severe-blur crops](figures/fig3_all_severe_blur.png)
-- [Figure 4: CPU processing latency](figures/fig4_processing_latency.png)
+- [Decoding rates and module error by condition](figures/decoding_and_module_error.png)
+- [All four severe-blur comparisons](figures/severe_blur_side_by_side.jpg)
+- [CPU processing latency](figures/processing_latency.png)
+- [Metric definitions and supporting tables](metrics/recommended_metrics.txt)
 
 ## Methods and interpretation
 
@@ -90,7 +83,7 @@ Treat these as descriptive condition-specific results, without claims of populat
 
 ## Provenance and Git use
 
-This is a results publication folder. No training or restoration was rerun during packaging. Copied images and reports are byte-identical to their local sources. Machine-specific absolute paths in JSON have been replaced with local-source placeholders. The original experiment and its verification remain unchanged; [original-run verification](metrics/original_run_verification.json) describes that original bundle, including its model checks. Model weights and raw training data are not included here.
+This is a results publication folder. No training or restoration was rerun during packaging. Copied experimental images are byte-identical to their local sources. Machine-specific absolute paths in JSON have been replaced with local-source placeholders. The original experiment and its verification remain unchanged; [original-run verification](metrics/original_run_verification.json) describes that original bundle, including its model checks. Model weights and raw training data are not included here.
 
 The folder is outside the repository's ignored `data/` tree. To commit just this results collection from the repository root:
 
