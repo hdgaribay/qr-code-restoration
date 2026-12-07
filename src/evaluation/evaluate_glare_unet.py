@@ -107,6 +107,8 @@ def main():
     parser.add_argument("--groups", nargs="+", default=["G", "GS", "boofcv"])
     parser.add_argument("--photo-root", type=Path, default=Path("images/cropped_photos"))
     parser.add_argument("--boofcv-root", type=Path, default=Path("images/boofcv_cropped/glare"))
+    parser.add_argument("--saved-boofcv-method-d", type=Path,
+                        help="Read saved BoofCV Method D PNGs from this directory")
     parser.add_argument("--expected-metadata", type=Path, default=Path("images/clean/metadata.csv"))
     parser.add_argument("--stress-root", type=Path, help="Evaluate a paired synthetic stress set instead of photos")
     parser.add_argument("--decoder", choices=("aruco", "default"), default="aruco")
@@ -146,12 +148,17 @@ def main():
                      for path in sorted(root.glob("qr_*/*.png"))]
         if not pairs:
             raise FileNotFoundError(f"No evaluation crops found in {root}")
+        if group == "boofcv" and args.saved_boofcv_method_d is not None:
+            missing = [path.name for path, _ in pairs
+                       if not (args.saved_boofcv_method_d / path.name).is_file()]
+            if missing:
+                raise FileNotFoundError(f"Missing saved Method D PNGs in {args.saved_boofcv_method_d}: {missing}")
         datasets[group] = root, pairs
 
     args.output_dir.mkdir(parents=True, exist_ok=False)
     photo_counts = Counter()
     photo_total = 0
-    fields = ["group", "image", "expected_payload", "decoder", "checkpoint", "epoch"]
+    fields = ["group", "image", "expected_payload", "decoder", "checkpoint", "epoch", "method_d_image"]
     for method in METHODS:
         fields.extend((f"{method}_status", f"{method}_payload"))
 
@@ -163,12 +170,22 @@ def main():
             counts = Counter()
             for path, expected in pairs:
                 original = read_png(path, cv2.IMREAD_COLOR)
-                classical = restore_classical(original)
+                saved_method_d = None
+                if group == "boofcv" and args.saved_boofcv_method_d is not None:
+                    saved_method_d = args.saved_boofcv_method_d / path.name
+                    classical = read_png(saved_method_d, cv2.IMREAD_UNCHANGED)
+                    if classical.shape != original.shape[:2] or classical.dtype != np.uint8 or not np.isin(
+                        classical, (0, 255)
+                    ).all():
+                        raise ValueError(f"Expected a same-size binary Method D PNG: {saved_method_d}")
+                else:
+                    classical = restore_classical(original)
                 restored = restore_unet(model, original, device, settings)
                 classical_bgr = cv2.cvtColor(classical, cv2.COLOR_GRAY2BGR)
                 restored_after_d = restore_unet(model, classical_bgr, device, settings)
                 row = {"group": group, "image": str(path), "expected_payload": expected,
-                       "decoder": args.decoder, "checkpoint": str(args.checkpoint), "epoch": checkpoint["epoch"]}
+                       "decoder": args.decoder, "checkpoint": str(args.checkpoint), "epoch": checkpoint["epoch"],
+                       "method_d_image": str(saved_method_d) if saved_method_d is not None else ""}
                 for method, pixels in zip(METHODS, (original, classical, restored, restored_after_d)):
                     status, payload = score(decoder, pixels, expected)
                     counts[method] += status == "decoded"
