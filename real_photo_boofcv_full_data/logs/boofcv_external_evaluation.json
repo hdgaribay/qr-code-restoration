@@ -1,0 +1,109 @@
+{
+  "source": "BoofCV official QR Images V2",
+  "official_page": "https://boofcv.org/index.php?title=Performance:QrCode",
+  "source_archive": "qrcodes_v2.zip",
+  "source_archive_sha256": "09794f267d87020fd72caeec86818d18732f4b35a11378288e9ef76b60d256fe",
+  "shadow_images": 14,
+  "annotation_files": 14,
+  "annotated_qr_total": 20,
+  "payload_labels_available": false,
+  "corners_available": true,
+  "integrity_verified": true,
+  "limitations": "Official sidecar annotations provide QR quadrilaterals but not expected payload strings or clean references; external exact-payload error and pixel MER/PSNR/SSIM cannot be verified.",
+  "frozen_evaluation_methods": [
+    "RAW",
+    "BASIC",
+    "CLASSICAL_ORIGINAL",
+    "QR_AWARE_CLASSICAL",
+    "U-NET_SINGLE",
+    "U-NET_ALL",
+    "U-NET_QR_LOSS"
+  ],
+  "spatial_matching_summary": [
+    {
+      "method": "BASIC",
+      "images": 14,
+      "annotated_qr": 20,
+      "spatially_matched_decodes": 1,
+      "annotation_matched_recall": 0.05,
+      "unmatched_annotations": 19,
+      "unmatched_decoder_outputs": 2,
+      "mean_restore_ms_per_image": 34.648836499919916,
+      "mean_total_ms_per_image": 43.580395000000344,
+      "exact_payload_accuracy": "NA_no_payload_labels"
+    },
+    {
+      "method": "CLASSICAL_ORIGINAL",
+      "images": 14,
+      "annotated_qr": 20,
+      "spatially_matched_decodes": 2,
+      "annotation_matched_recall": 0.1,
+      "unmatched_annotations": 18,
+      "unmatched_decoder_outputs": 2,
+      "mean_restore_ms_per_image": 144.23425600034534,
+      "mean_total_ms_per_image": 150.56312400065508,
+      "exact_payload_accuracy": "NA_no_payload_labels"
+    },
+    {
+      "method": "QR_AWARE_CLASSICAL",
+      "images": 14,
+      "annotated_qr": 20,
+      "spatially_matched_decodes": 3,
+      "annotation_matched_recall": 0.15,
+      "unmatched_annotations": 17,
+      "unmatched_decoder_outputs": 1,
+      "mean_restore_ms_per_image": 10893.259863213907,
+      "mean_total_ms_per_image": 10901.54909549918,
+      "exact_payload_accuracy": "NA_no_payload_labels"
+    },
+    {
+      "method": "RAW",
+      "images": 14,
+      "annotated_qr": 20,
+      "spatially_matched_decodes": 16,
+      "annotation_matched_recall": 0.8,
+      "unmatched_annotations": 4,
+      "unmatched_decoder_outputs": 3,
+      "mean_restore_ms_per_image": 0.6608590716236254,
+      "mean_total_ms_per_image": 9.630739571288618,
+      "exact_payload_accuracy": "NA_no_payload_labels"
+    },
+    {
+      "method": "U-NET_ALL",
+      "images": 14,
+      "annotated_qr": 20,
+      "spatially_matched_decodes": 14,
+      "annotation_matched_recall": 0.7,
+      "unmatched_annotations": 6,
+      "unmatched_decoder_outputs": 3,
+      "mean_restore_ms_per_image": 2144.0000088568922,
+      "mean_total_ms_per_image": 2162.3047224280267,
+      "exact_payload_accuracy": "NA_no_payload_labels"
+    },
+    {
+      "method": "U-NET_QR_LOSS",
+      "images": 14,
+      "annotated_qr": 20,
+      "spatially_matched_decodes": 14,
+      "annotation_matched_recall": 0.7,
+      "unmatched_annotations": 6,
+      "unmatched_decoder_outputs": 3,
+      "mean_restore_ms_per_image": 2119.831913071201,
+      "mean_total_ms_per_image": 2128.255968428545,
+      "exact_payload_accuracy": "NA_no_payload_labels"
+    },
+    {
+      "method": "U-NET_SINGLE",
+      "images": 14,
+      "annotated_qr": 20,
+      "spatially_matched_decodes": 9,
+      "annotation_matched_recall": 0.45,
+      "unmatched_annotations": 11,
+      "unmatched_decoder_outputs": 3,
+      "mean_restore_ms_per_image": 3088.494368785567,
+      "mean_total_ms_per_image": 3099.0098454285544,
+      "exact_payload_accuracy": "NA_no_payload_labels"
+    }
+  ],
+  "claim_limit": "Spatial annotation recall only. Exact decoded payload correctness cannot be computed from this dataset because sidecars contain polygons, not expected text."
+}

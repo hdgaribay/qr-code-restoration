@@ -1,0 +1,8 @@
+method,images,annotated_qr,spatially_matched_decodes,annotation_matched_recall,unmatched_annotations,unmatched_decoder_outputs,mean_restore_ms_per_image,mean_total_ms_per_image,exact_payload_accuracy
+BASIC,14,20,1,0.05,19,2,34.648836499919916,43.580395000000344,NA_no_payload_labels
+CLASSICAL_ORIGINAL,14,20,2,0.1,18,2,144.23425600034534,150.56312400065508,NA_no_payload_labels
+QR_AWARE_CLASSICAL,14,20,3,0.15,17,1,10893.259863213907,10901.54909549918,NA_no_payload_labels
+RAW,14,20,16,0.8,4,3,0.6608590716236254,9.630739571288618,NA_no_payload_labels
+U-NET_ALL,14,20,14,0.7,6,3,2144.0000088568922,2162.3047224280267,NA_no_payload_labels
+U-NET_QR_LOSS,14,20,14,0.7,6,3,2119.831913071201,2128.255968428545,NA_no_payload_labels
+U-NET_SINGLE,14,20,9,0.45,11,3,3088.494368785567,3099.0098454285544,NA_no_payload_labels

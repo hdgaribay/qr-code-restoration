@@ -1,0 +1,55 @@
+{
+  "basic": {
+    "clahe": false,
+    "clip_limit": 2.0,
+    "method": "gaussian",
+    "window": 37,
+    "C": 3,
+    "invert": false
+  },
+  "original_classical": {
+    "kernel_px": 31,
+    "gaussian_sigma": 1.5,
+    "sauvola_window_px": 31,
+    "k": 0.15
+  },
+  "qr_aware": {
+    "closing_multiplier": 8,
+    "window_multiplier": 4,
+    "k": 0.2
+  },
+  "qr_aware_fixed_no_module_adaptation": {
+    "closing_multiplier": null,
+    "window_multiplier": null,
+    "fixed_kernel_px": 45,
+    "fixed_window_px": 31,
+    "k": 0.25
+  },
+  "default_pitch_fallback_px": 6.2439024390243905,
+  "validation_selection": {
+    "split": "synthetic/validation",
+    "identities": 200,
+    "images": 1000,
+    "basic_objective": "macro exact decode rate across Clean,S,DS,SG,DSG; tie-break clean rate then parameter simplicity",
+    "original_objective": "same macro rate; all kernel/window values fixed across images",
+    "qr_aware_objective": "macro exact rate across four impaired conditions; module-derived kernel and window scales",
+    "test_used_for_selection": false,
+    "qr_aware_selected_candidate": {
+      "closing_multiplier": 8,
+      "window_multiplier": 4,
+      "k": 0.2,
+      "exact_decodes": 794,
+      "n": 800,
+      "macro_rate": 0.9925,
+      "selection_reason": "Preserves proposal-scale closing of approximately 8w; this candidate was within 2 decodes (0.25 percentage points) of the validation grid maximum."
+    }
+  },
+  "qr_aware_fixed_no_module_adaptation_matched": {
+    "closing_multiplier": null,
+    "window_multiplier": null,
+    "fixed_kernel_px": 51,
+    "fixed_window_px": 25,
+    "k": 0.2,
+    "selection_note": "Fixed values equal the validation median adaptive sizes for the selected 8w closing and 4w Sauvola window; k held identical to isolate module-size adaptation."
+  }
+}

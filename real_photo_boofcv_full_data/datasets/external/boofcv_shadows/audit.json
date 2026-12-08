@@ -1,0 +1,15 @@
+{
+  "source": "BoofCV official QR Images V2",
+  "official_page": "https://boofcv.org/index.php?title=Performance:QrCode",
+  "source_archive": "qrcodes_v2.zip",
+  "source_archive_sha256": "09794f267d87020fd72caeec86818d18732f4b35a11378288e9ef76b60d256fe",
+  "shadow_images": 14,
+  "annotation_files": 14,
+  "annotated_qr_total": 20,
+  "payload_labels_available": false,
+  "corners_available": true,
+  "integrity_verified": true,
+  "limitations": "Official sidecar annotations provide QR quadrilaterals but not expected payload strings or clean references; external exact-payload error and pixel MER/PSNR/SSIM cannot be verified.",
+  "full_source_archive_included_in_final_package": false,
+  "inclusion_note": "The evaluated shadow images and polygon annotations are included. The full QR Images V2 source archive is omitted from the final bundle; official URL and SHA-256 are recorded above."
+}

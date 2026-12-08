@@ -1,0 +1,15 @@
+# CPU installation tested with Python 3.12.14. Install PyTorch from its CPU wheel index first.
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+opencv-contrib-python-headless==5.1.0.95
+zxing-cpp==3.2.0
+numpy==2.5.4
+scipy==1.18.1
+scikit-image==0.26.0
+pandas==3.1.1
+qrcode[pil]==8.2
+matplotlib==3.11.2
+jupyter==1.1.1
+nbformat==5.11.1
+psutil==7.2.2
+python-docx==1.2.0
