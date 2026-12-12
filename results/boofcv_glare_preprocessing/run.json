@@ -1,0 +1,59 @@
+{
+  "inputs": "images/boofcv_cropped/glare",
+  "saved_d_reference": "results/glare_results/boofcv/classical/D",
+  "opencv": "5.0.0",
+  "numpy": "2.5.4",
+  "detector": "QRCodeDetectorAruco.detectAndDecode",
+  "success_criterion": "Exact match when known; otherwise nonempty payload",
+  "parameters": {
+    "output_dir": "results/boofcv_glare_preprocessing",
+    "expected_payloads": null,
+    "padding": [
+      2,
+      4,
+      8
+    ],
+    "scales": [
+      2,
+      3,
+      4
+    ],
+    "clips": [
+      2,
+      4
+    ],
+    "grids": [
+      4,
+      8
+    ],
+    "gamma": [
+      0.5,
+      0.75,
+      1.5,
+      2
+    ],
+    "smoothing": [
+      3,
+      5
+    ],
+    "windows": [
+      3,
+      5,
+      7
+    ],
+    "combo_scale": 2,
+    "combo_padding": 4,
+    "crop_margin": 0.1,
+    "fallback_version": 1,
+    "max_cases": 3
+  },
+  "module_estimate": "Decoded grid, then finder run lengths, then explicit crop geometry and fallback QR version",
+  "gamma_formula": "output = input ** gamma on [0, 1]",
+  "gallery_finalists": [
+    "H gamma 2",
+    "H gamma 1.5"
+  ],
+  "gain_example_method": "H gamma 2",
+  "loss_example_method": "H gamma 2",
+  "consistently_unsuccessful_count": 22
+}
