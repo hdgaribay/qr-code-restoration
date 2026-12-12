@@ -1,0 +1,83 @@
+Defocus restoration: saved synthetic development and validation results
+
+All results below use synthetic defocus. The 200 test identities remain reserved
+and were not used for training, parameter selection, or reported evaluation.
+
+Data and methods
+  2,000 unique identities: 1,600 train / 200 validation / 200 reserved test.
+  Version 1, correction L, 10 pixels/module, four-module quiet zone.
+  Original images: 290x290. Integer disk-PSF radii: 0 through 12.
+  No added noise. Known synthetic geometry is used for module scoring.
+  U-Net: one input/output channel, 117,985 parameters, masked BCE, Adam 0.001.
+  RL: true synthetic disk radius, white padding of twice the radius, float64.
+  Decoder: OpenCV QRCodeDetector; success requires exact payload agreement.
+  Module error uses mean black intensity/probability per module, excluding the
+  quiet zone, before binary thresholding. It uses the known aligned module grid.
+
+Training runs
+  Pilot: 100 training / 20 validation identities, 1,300/260 image pairs.
+    One epoch: validation loss 0.0790036; 180/260 correct decodes.
+    Ten epochs: best checkpoint at epoch 9, loss 0.0106539; 248/260 correct.
+  Full data: 1,600 training / 200 validation identities, 20,800/2,600 pairs.
+    Planned for 10 epochs; deliberately stopped during epoch 3 by the user.
+    Only two complete epochs were saved. The partial third epoch was not saved.
+    Epoch 2 is both the best and latest completed checkpoint.
+    Validation loss: 0.0000973479. Completed training updates: 10,400.
+    Its historical directory name still contains "10epochs"; run_outcome.json
+    records the actual stop and the two completed epochs.
+
+Same 200 validation identities, all 2,600 images
+  Method                         Correct    Success    Module error
+  Raw                            1568       60.31%     3.655590%
+  RL 5, grayscale                 1630       62.69%     2.750131%
+  RL 10, grayscale                1711       65.81%     1.802808%
+  RL 20, grayscale                1777       68.35%     1.125414%
+  RL 40, grayscale                1899       73.04%     0.598639%
+  RL 5 + fixed threshold          1575       60.58%     2.750131%
+  RL 10 + fixed threshold         1804       69.38%     1.802808%
+  RL 20 + fixed threshold         1911       73.50%     1.125414%
+  RL 40 + fixed threshold         2098       80.69%     0.598639%
+  Pilot U-Net best, epoch 9        2489       95.73%     0.112507%
+  Full-data U-Net, epoch 2         2600      100.00%     0.000174%
+
+Fixed threshold means black intensity/probability >0.5 becomes black.
+RL gray/binary variants share the pre-threshold module error score.
+RL 20 iterations was chosen on the separate original development identities;
+the other iteration settings and threshold variants are validation sensitivity
+checks. RL 40 plus threshold is the strongest checked RL setting on validation.
+It recovers 534 raw failures but introduces 4 regressions. The epoch-2 U-Net
+recovers all 1,032 raw failures without regressions. All wrong-payload counts
+are zero. One OpenCV decoder exception in RL 5 plus threshold is retained as
+a failed decode, with the error saved in the per-pair results.
+
+Strong-blur comparison, correct payloads out of 200 at each radius
+  Radius             RL 40 + threshold       U-Net epoch 2
+  9                  200                     200
+  10                  99                     200
+  11                   6                     200
+  12                   0                     200
+
+Evidence locations
+  results/synthetic_baseline_comparison.xlsx
+    Original 20-identity clean/raw/RL development comparison.
+  results/defocus_unet/pilot_100train_20val_1epoch_seed42/
+    Initial training check, configuration, loss history, predictions.
+  results/defocus_unet/pilot_100train_20val_10epochs_seed42/
+    Ten-epoch pilot histories and comparison_to_one_epoch.json.
+  results/defocus_unet/full_1600train_200val_10epochs_seed42/
+    Selected best.pt (epoch 2), history, run_outcome.json, shared-validation
+    comparison_to_pilot.json, and figures. Its best checkpoint is published;
+    other intermediate checkpoints and generated datasets remain local.
+  results/defocus_comparison/validation200_epoch2_unet_vs_rl/
+    comparison.json, per_pair_results.jsonl, configurations, and figures.
+    best_rl_restoration_examples.png shows the strongest checked RL setting.
+
+Interpretation and remaining work
+  The full-data model and pilot had different training data and update counts;
+  their comparison changes both data volume and compute.
+  RL receives the true synthetic PSF radius; the U-Net receives only the image.
+  The perfect decoding result covers this synthetic validation setting.
+  Physical defocus capture, calibrated-PSF ablation, camera generalization,
+  and blur/shadow/glare combinations remain separate upcoming experiments.
+
+Reproduction commands and checkpoint/data availability are in experiments/SETUP.txt.

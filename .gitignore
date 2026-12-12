@@ -6,26 +6,22 @@ __pycache__/
 .env
 .env.*
 !.env.example
-data/
+/data/
+/checkpoints/vendor/
+/datasets/synthetic/generated/
+/datasets/team_photos/generated/
+/datasets/boofcv/generated/
+/results/reproductions/
 environment-check.json
 *.pt
 *.pth
 *.ckpt
 # Allow Artifact B reproducibility assets
-!artifact_b/data/
-!artifact_b/data/**
-
-!artifact_b/**/data/
-!artifact_b/**/data/**
-
-!artifact_b/models/
-!artifact_b/models/**
-!artifact_b/**/models/
-!artifact_b/**/models/**
-
-!artifact_b/**/*.pt
-!artifact_b/**/*.npz
-!artifact_b/**/*.npy
+!/experiments/shadow/artifact_b/**/data/
+!/experiments/shadow/artifact_b/**/data/**
+!/experiments/shadow/artifact_b/**/*.pt
+!/experiments/shadow/artifact_b/**/*.npz
+!/experiments/shadow/artifact_b/**/*.npy
 
 # Publish the selected small defocus checkpoint for reproducible inference.
 !results/defocus_unet/full_1600train_200val_10epochs_seed42/best.pt
@@ -35,3 +31,4 @@ results/defocus_unet/*_run.log
 results/defocus_unet/*_status.json
 results/defocus_unet/*/comparison.log
 checkpoints/shdocs.pkl
+/results/glare_unet/
