@@ -51,4 +51,4 @@ Expected exact decodes are **45/80 original, 59/80 Method D, 55/80 DocSHRNet, an
 - [Glare results CSV](results/docshrnet_photo_experiments/pipeline/aggregate.csv)
 - [Dataset preparation, BoofCV, and other experiments](results/README.md#prepare-data)
 
-The team-photo shadow results, BoofCV shadow results, and combined QR-specific loss claim still need the matching assets or evaluation records. See the [report crosswalk](results/README.md#report-results-and-pending-checks).
+The [report crosswalk](results/README.md#report-results-and-pending-checks) links to the saved BoofCV shadow and QR-specific loss tables. The exact team-photo roster behind the reported shadow-only U-Net result still needs confirmation.
